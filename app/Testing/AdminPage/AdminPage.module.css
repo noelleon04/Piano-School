@@ -202,3 +202,83 @@
 .navBar p:hover::after {
     transform: scaleX(1);
 }
+
+.confirmedSection{
+    display:flex;
+    flex-direction: column;
+    gap: 40px;
+    width: 60%;
+    margin-inline: auto;
+    margin-top: 40px;
+    background-color: #f1f5f9 ;
+    padding:16px;
+    border-radius: 12px;
+}
+
+
+
+.daysOfWeekBtn{
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+}
+
+.daysOfWeekBtn button{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 44px;
+
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid #dbe1ea;
+    border-radius: 8px;
+
+    font: inherit;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.daysOfWeekBtn button:hover {
+  background: #eff6ff;
+  border-color: #2563eb;
+}
+
+.dayMenu{
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    width : 100%;
+}
+
+.arrowButtons{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+
+    background: #ffffff;
+    color: #2563eb;
+    border: 1px solid #dbe1ea;
+    border-radius: 50%;
+
+    font: inherit;
+    font-size: 24px;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.arrowButtons:hover {
+  background: #eff6ff;
+  border-color: #2563eb;
+}
+
+.arrowButtons:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}

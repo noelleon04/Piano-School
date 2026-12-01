@@ -9,8 +9,10 @@ export type AdminCardProp = {
     phone: string;
 }
 
-export type allRegistrationProp = {
+export type allAdminProps = {
     registrationCards : AdminCardProp[];
+    scheduleCards : scheduleCardProp[];
+
 }
 
 export type registrationResult ={
@@ -28,7 +30,6 @@ export type registrationResult ={
 
 export type scheduleCardProp = {
     courseName: string;
-    subject: string;
     dayOfWeek: string;
     scheduleTime: string;
     studentName: string;
@@ -36,10 +37,6 @@ export type scheduleCardProp = {
     contactLastName: string;
     email: string;
     phone: string;
-}
-
-export type allScheduleProp = {
-    scheduleCards : scheduleCardProp[];
 }
 
 export type scheduleResult = {
