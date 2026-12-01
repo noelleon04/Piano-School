@@ -1,0 +1,113 @@
+.card {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) minmax(0, 1.2fr) minmax(0, 1.5fr);
+  align-items: start;
+  gap: 24px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #dbe1ea;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1e293b;
+}
+
+.card p,
+.card h2,
+.card dl,
+.card dd {
+  margin: 0;
+}
+
+.timePanel {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border-left: 3px solid #2563eb;
+  border-radius: 6px;
+  background: #eff6ff;
+}
+
+.label {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.time {
+  color: #1d4ed8;
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.student {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.name {
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.course {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.contact {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.card .parentName {
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.contactDetails {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.contactDetails dd {
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.contact a {
+  color: #1d4ed8;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact a:hover {
+  color: #1e40af;
+}
+
+.contact a:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 16px;
+  }
+
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}

@@ -1,7 +1,8 @@
 import "server-only"
 import { PoolClient } from "pg";
 import { database } from "./connection"
-import type { AdminCardProps, registrationResult } from "@/app/Testing/AdminPage/admin.types";
+import { registrationResult, scheduleResult,scheduleCardProp } from "@/app/Testing/AdminPage/admin.types";
+import { AdminCardProp } from "@/app/Testing/AdminPage/admin.types";
 
 
 
@@ -15,34 +16,70 @@ export async function addRegistration(client: PoolClient, studentId :number, off
     return result.rows[0].registration_id;
 }
 
-export async function getRegistration(): Promise<AdminCardProps[]> {
-    const results = await database.query<registrationResult>(
-        `SELECT s.student_first_name, s.student_last_name,
-                c.course_title, c.subject, t.day_of_week, t.start_time,
-                p.parent_first_name, p.parent_last_name, p.email, p.telephone
-         FROM registration AS r
-             JOIN offering AS o ON r.offering_id = o.offering_id
-             JOIN timeslot AS t ON o.timeslot_id = t.timeslot_id
-             JOIN student AS s ON r.student_id = s.student_id
-             JOIN courses AS c ON c.id = o.course_id
-             JOIN customer AS p ON p.customer_id = s.customer_id
-         WHERE r.status = 'pending';`
-    );
+export async function getRegistration(): Promise<AdminCardProp[]> {
+    const results =  await database.query<registrationResult>(
+         `SELECT s.student_first_name, s.student_last_name, c.course_title, c.subject, t.day_of_week, t.start_time, parent_first_name, parent_last_name, email, telephone
+         FROM registration as r
+            JOIN offering as o 
+	            ON r.offering_id = o.offering_id
+            JOIN timeslot as t
+	            ON o.timeslot_id = t.timeslot_id
+            JOIN student as s
+	            ON r.student_id = s.student_id
+            JOIN courses as c
+	            ON c.id = o.course_id
+            JOIN customer as p
+	            ON p.customer_id = s.customer_id
+        WHERE r.status = 'pending'; `);
 
     const content = results.rows;
 
-    const transformedRegistrations = content.map((registerInfo) => {
-        return {
-            courseName: registerInfo.course_title,
-            subject: registerInfo.subject,
-            registrationDate: `${registerInfo.day_of_week} ${registerInfo.start_time}`,
-            studentName: `${registerInfo.student_first_name} ${registerInfo.student_last_name}`,
-            contactFirstName: registerInfo.parent_first_name,
-            contactLastName: registerInfo.parent_last_name,
-            email: registerInfo.email,
-            phone: registerInfo.telephone,
+    const transformedCourses = content.map((registerInfo)=>{
+        return{
+              courseName: registerInfo.course_title,
+              subject: registerInfo.subject,
+              registrationDate: registerInfo.day_of_week + registerInfo.start_time,
+              studentName: registerInfo.student_first_name + " " + registerInfo.student_last_name,
+              contactFirstName: registerInfo.parent_first_name,
+              contactLastName: registerInfo.parent_last_name,
+              email: registerInfo.email,
+              phone: registerInfo.telephone,
         };
     });
+    return transformedCourses;
+}
 
-    return transformedRegistrations;
+export async function getConfirmation(): Promise<scheduleCardProp[]>{
+    const results = await database.query<scheduleResult>(
+         `SELECT s.student_first_name, s.student_last_name, c.course_title, c.subject, t.day_of_week, t.start_time, parent_first_name, parent_last_name, email, telephone
+         FROM registration as r
+            JOIN offering as o 
+	            ON r.offering_id = o.offering_id
+            JOIN timeslot as t
+	            ON o.timeslot_id = t.timeslot_id
+            JOIN student as s
+	            ON r.student_id = s.student_id
+            JOIN courses as c
+	            ON c.id = o.course_id
+            JOIN customer as p
+	            ON p.customer_id = s.customer_id
+        WHERE r.status = 'confirmed'; `);
+    
+    const content = results.rows;
+
+    const transformedCourses = content.map((scheduleInfo)=>{
+        return{
+            courseName: scheduleInfo.course_title,
+            subject: scheduleInfo.subject,
+            dayOfWeek: scheduleInfo.day_of_week,
+            scheduleTime: scheduleInfo.start_time,
+            studentName: scheduleInfo.student_first_name + " " + scheduleInfo.student_last_name,
+            contactFirstName: scheduleInfo.parent_first_name,
+            contactLastName: scheduleInfo.parent_last_name,
+            email: scheduleInfo.email,
+            phone: scheduleInfo.telephone,
+        }
+    });
+
+    return transformedCourses;
 }
