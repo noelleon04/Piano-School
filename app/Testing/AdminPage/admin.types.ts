@@ -1,4 +1,5 @@
 export type AdminCardProp = {
+    registrationId: number;
     courseName: string;
     subject: string;
     registrationDate: string;
@@ -16,6 +17,7 @@ export type allAdminProps = {
 }
 
 export type registrationResult ={
+    registration_id: number;
     course_title: string;
     subject: string;
     student_first_name: string;
@@ -29,6 +31,7 @@ export type registrationResult ={
 }
 
 export type scheduleCardProp = {
+    registrationId: number;
     courseName: string;
     dayOfWeek: string;
     scheduleTime: string;
@@ -40,6 +43,7 @@ export type scheduleCardProp = {
 }
 
 export type scheduleResult = {
+    registration_id: number;
     course_title: string;
     subject: string;
     student_first_name: string;
@@ -51,3 +55,23 @@ export type scheduleResult = {
     telephone: string;
     email: string;
 }
+
+export type uniqueDays = 
+    | "Monday"
+    | "Tuesday"
+    | "Wednesday"
+    | "Thursday"
+    | "Friday"
+    | "Saturday"
+    | "Sunday"
+    | "No Confirmed Classes :("
+
+export type dayOrder =[
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday",
+]

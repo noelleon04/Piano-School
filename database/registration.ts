@@ -18,7 +18,7 @@ export async function addRegistration(client: PoolClient, studentId :number, off
 
 export async function getRegistration(): Promise<AdminCardProp[]> {
     const results =  await database.query<registrationResult>(
-         `SELECT s.student_first_name, s.student_last_name, c.course_title, c.subject, t.day_of_week, t.start_time, parent_first_name, parent_last_name, email, telephone
+         `SELECT r.registration_id, s.student_first_name, s.student_last_name, c.course_title, c.subject, t.day_of_week, t.start_time, parent_first_name, parent_last_name, email, telephone
          FROM registration as r
             JOIN offering as o 
 	            ON r.offering_id = o.offering_id
@@ -36,6 +36,7 @@ export async function getRegistration(): Promise<AdminCardProp[]> {
 
     const transformedCourses = content.map((registerInfo)=>{
         return{
+              registrationId: registerInfo.registration_id,
               courseName: registerInfo.course_title,
               subject: registerInfo.subject,
               registrationDate: registerInfo.day_of_week + registerInfo.start_time,
@@ -51,7 +52,7 @@ export async function getRegistration(): Promise<AdminCardProp[]> {
 
 export async function getConfirmation(): Promise<scheduleCardProp[]>{
     const results = await database.query<scheduleResult>(
-         `SELECT s.student_first_name, s.student_last_name, c.course_title, c.subject, t.day_of_week, t.start_time, parent_first_name, parent_last_name, email, telephone
+         `SELECT r.registration_id, s.student_first_name, s.student_last_name, c.course_title, c.subject, t.day_of_week, t.start_time, parent_first_name, parent_last_name, email, telephone
          FROM registration as r
             JOIN offering as o 
 	            ON r.offering_id = o.offering_id
@@ -69,6 +70,7 @@ export async function getConfirmation(): Promise<scheduleCardProp[]>{
 
     const transformedCourses = content.map((scheduleInfo)=>{
         return{
+            registrationId: scheduleInfo.registration_id,
             courseName: scheduleInfo.course_title,
             subject: scheduleInfo.subject,
             dayOfWeek: scheduleInfo.day_of_week,
