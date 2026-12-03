@@ -173,3 +173,8 @@ export async function POST(request: Request) {
             message: "Your registration request has been received.",
         });
     }
+
+
+    export async function PATCH(request:Request){
+        
+    }

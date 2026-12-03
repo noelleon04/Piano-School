@@ -6,6 +6,7 @@ import AdminBar from "./navbar"
 import { allAdminProps, uniqueDays } from "./admin.types"
 import ScheduleCards from "./scheduleCards"
 import { useState } from "react"
+import AdminFooter from "./AdminFooter"
 
 
 const dayOrder = [
@@ -27,6 +28,24 @@ export default function AdminPage( {registrationCards , scheduleCards}: allAdmin
     const startingDay = uniqueDays.length == 0  ? "No Confirmed Classes :(" : uniqueDays[0];
 
     const [daySelected, setDay] = useState<uniqueDays>(startingDay as uniqueDays)
+
+    function  nextDay (){
+        let currentIndex = uniqueDays.indexOf(daySelected);
+        let nextIndex = ( currentIndex + 1) % uniqueDays.length;
+
+        if(uniqueDays.length == 0 ) return;
+
+        setDay(uniqueDays[nextIndex] as uniqueDays);
+    }
+
+      function  prevDay (){
+        let currentIndex = uniqueDays.indexOf(daySelected);
+        let prevDay = (currentIndex - 1 + uniqueDays.length) % uniqueDays.length;
+        if(uniqueDays.length == 0 ) return;
+
+        setDay(uniqueDays[prevDay] as uniqueDays);
+    }
+
 
 
     // we use the indexOf () it finds the index matching the value in the array of dayOrder and compare the 2
@@ -68,11 +87,11 @@ export default function AdminPage( {registrationCards , scheduleCards}: allAdmin
                 })}
             </div>
             <div className = {styles.dayMenu}>
-                <button className ={styles.arrowButtons}>{"<"}</button>
+                <button className ={styles.arrowButtons} onClick = {prevDay}>{"<"}</button>
                 <h1>{daySelected}</h1>
-                <button className = {styles.arrowButtons}>{">"}</button>
+                <button className = {styles.arrowButtons} onClick = {nextDay}>{">"}</button>
             </div>
-            <div className = {styles.scheduleCardDiv}>
+            <div key={daySelected} className = {styles.scheduleCardDiv}>
                 {
                     [...scheduleCards] // we are copying the array because we react expects the array to not be manipulated. 
                         .sort((a,b)=>{ // we are then using sort and map together with this newly copied array.
@@ -93,11 +112,12 @@ export default function AdminPage( {registrationCards , scheduleCards}: allAdmin
                                         phone = {schedule.phone}
                                     ></ScheduleCards>
                                     )
-                        }
-                          
+                        }   
                 })}
             </div>
         </div>
+            <AdminFooter></AdminFooter>
+
     </div>
     )
 }
