@@ -2,8 +2,11 @@
 
 import styles from "./AdminPage.module.css"
 import { AdminCardProp } from "./admin.types"
+import { useRouter } from "next/navigation";
+
 
 export default function adminCards(    {
+    registrationId,
     courseName,
     registrationDate,
     studentName,
@@ -11,6 +14,7 @@ export default function adminCards(    {
     contactLastName,
     email,
     phone} : AdminCardProp){
+        const router = useRouter();
         return(
             <div className = {styles.cardContainer}>
                 <div className = {styles.studentInfo}>
@@ -20,8 +24,52 @@ export default function adminCards(    {
                         <p className ={styles.courseName}>{courseName}</p>
                     </div>
                     <div className = {styles.buttonDiv}>
-                        <button className = {styles.confirmBtn}>Confirm</button>
-                        <button className = {styles.rejectBtn}>Cancel</button>
+                        <button className = {styles.confirmBtn} onClick={ async()=> {
+                            try{                                
+                                const response = await fetch("/api/registration", {
+                                    method: "PATCH",
+                                    headers: { "Content-Type": "application/json" },
+                                    body: JSON.stringify({
+                                        registrationId,
+                                        action: "confirm"
+                                    })
+                                });
+                                const data = await response.json()
+                                if(!response.ok){
+                                    alert(data.message);
+                                }else{
+                                    router.refresh()
+                                }
+                            }
+                            catch(error){
+                                console.log(error);
+                                alert(error);
+
+                            }
+                        }}>Confirm</button>
+                        <button className = {styles.rejectBtn} onClick={async ()=>{
+                            try{
+                                const response = await fetch("/api/registration", {
+                                    method:"PATCH",
+                                    headers: { "Content-Type": "application/json" },
+                                    body: JSON.stringify({
+                                        registrationId,
+                                        action:"cancel"
+                                    })
+                                });
+
+                                const data = await response.json()
+                                if(!response.ok){
+                                    alert(data.message);
+                                }else{
+                                    router.refresh()
+                                }
+                            }
+                            catch(error){
+                                console.log(error);
+                                alert(error);
+                            }
+                        }}>Cancel</button>
                     </div>
                 </div>
                 <div className = {styles.requestedClass}>

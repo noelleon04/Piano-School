@@ -27,7 +27,11 @@ export default function AdminPage( {registrationCards , scheduleCards}: allAdmin
     
     const startingDay = uniqueDays.length == 0  ? "No Confirmed Classes :(" : uniqueDays[0];
 
-    const [daySelected, setDay] = useState<uniqueDays>(startingDay as uniqueDays)
+    const [selectedDay, setDay] = useState<uniqueDays>(startingDay as uniqueDays)
+
+    const daySelected = uniqueDays.includes(selectedDay)
+    ? selectedDay
+    : startingDay;
 
     function  nextDay (){
         let currentIndex = uniqueDays.indexOf(daySelected);

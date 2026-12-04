@@ -1,0 +1,20 @@
+.header { background: #fff; border-bottom: 1px solid #e2e8f0; }
+.inner { max-width: 1280px; min-height: 88px; margin-inline: auto; padding: 20px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: #0f172a; font-size: 19px; font-weight: 700; letter-spacing: -0.5px; }
+.brandMark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #0f172a; color: white; font-size: 24px; font-family: Georgia, serif; }
+.brandCaption { display: block; margin-top: 3px; color: #64748b; font-size: 11px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
+.navigation { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 14px; }
+.link, .label { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 14px; border-radius: 8px; color: #475569; line-height: 1.4; }
+.link { font-weight: 600; }
+.link:hover { background: #f1f5f9; color: #0f172a; }
+.link[aria-current="page"] { background: #eff6ff; color: #1d4ed8; }
+.link:focus-visible, .brand:focus-visible { outline: 2px solid #2563eb; outline-offset: 4px; }
+@media (max-width: 850px) {
+    .inner { flex-direction: column; align-items: flex-start; padding: 20px 24px; gap: 16px; }
+    .navigation { width: 100%; }
+}
+@media (max-width: 480px) {
+    .inner { padding: 18px 20px; }
+    .navigation { gap: 2px; }
+    .link, .label { padding: 10px; font-size: 13px; }
+}

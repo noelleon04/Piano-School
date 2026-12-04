@@ -1,0 +1,170 @@
+.page {
+    min-height: 100vh;
+    min-height: 100svh;
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 84px;
+    padding: 20px clamp(20px, 5vw, 72px);
+    border-bottom: 1px solid #e2e8f0;
+    background: #ffffff;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.brandMark {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 20px;
+}
+
+.headerLabel {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(48px, 10vh, 112px) 20px 40px;
+}
+
+.card {
+    width: 100%;
+    max-width: 440px;
+    padding: 40px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 12px 36px rgb(15 23 42 / 5%);
+}
+
+.intro {
+    margin-bottom: 32px;
+}
+
+.eyebrow {
+    margin-bottom: 12px;
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.intro h1 {
+    margin-bottom: 10px;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1.2;
+}
+
+.description {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.field input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 16px;
+}
+
+.field input::placeholder {
+    color: #64748b;
+}
+
+.field input:focus-visible,
+.loginButton:focus-visible,
+.brand:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+
+.loginButton {
+    min-height: 48px;
+    margin-top: 6px;
+    padding: 12px 20px;
+    border: 1px solid #2563eb;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.loginButton:hover {
+    border-color: #1d4ed8;
+    background: #1d4ed8;
+}
+
+.footer {
+    margin-top: 28px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+@media (max-width: 480px) {
+    .header {
+        gap: 12px;
+        padding: 18px 20px;
+    }
+
+    .headerLabel {
+        font-size: 11px;
+    }
+
+    .brand {
+        gap: 8px;
+        font-size: 16px;
+    }
+
+    .card {
+        padding: 32px 24px;
+    }
+}

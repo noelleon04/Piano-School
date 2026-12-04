@@ -125,9 +125,9 @@ export default function Signup ({course, offering, selectedOffer}:signupProp){
 
                             try{
                                 setError("");
-                                let submissionsId = sessionStorage.getItem("pianoSignupId");
-                                
-                                if(submissionsId === null){
+                               
+                                   let submissionsId = sessionStorage.getItem("pianoSignupId");
+                              if(submissionsId === null){
                                     submissionsId = crypto.randomUUID();
                                     sessionStorage.setItem("pianoSignupId", submissionsId);
                                 }

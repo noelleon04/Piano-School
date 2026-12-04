@@ -1,0 +1,24 @@
+.page { min-height: 100vh; background: #f1f5f9; color: #0f172a; }
+.main { width: min(100%, 704px); margin-inline: auto; padding: 56px 24px 80px; }
+.heading { margin-bottom: 28px; }
+.eyebrow { margin-bottom: 14px; color: #475569; font-size: 12px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; }
+.heading h1 { margin-bottom: 12px; font-size: clamp(28px, 4vw, 36px); font-weight: 700; letter-spacing: -1px; line-height: 1.2; }
+.heading > p:last-child { color: #64748b; font-size: 15px; line-height: 1.7; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 8px 24px rgb(15 23 42 / 4%); overflow: hidden; }
+.cardHeader { display: flex; align-items: center; gap: 14px; padding: 28px 32px; border-bottom: 1px solid #e2e8f0; }
+.icon { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; color: #2563eb; background: #eff6ff; border-radius: 12px; }
+.cardHeader h2 { font-size: 18px; font-weight: 600; letter-spacing: -0.3px; }
+.cardHeader p { margin-top: 5px; color: #64748b; font-size: 13px; }
+.form { display: grid; gap: 24px; padding: 32px; }
+.field { display: grid; gap: 9px; }
+.field label { color: #334155; font-size: 14px; font-weight: 600; }
+.field input { width: 100%; min-width: 0; height: 48px; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #0f172a; font-size: 15px; }
+.field input::placeholder { color: #64748b; }
+.field input:hover { border-color: #94a3b8; }
+.field input:focus-visible { border-color: #2563eb; outline: 3px solid rgb(37 99 235 / 18%); outline-offset: 1px; }
+@media (max-width: 480px) {
+    .main { padding: 32px 20px 48px; }
+    .cardHeader { padding: 24px; }
+    .form { padding: 24px; }
+    .field input { font-size: 16px; }
+}

@@ -6,6 +6,7 @@ import { findUniqueId } from "@/database/checking";
 import { database } from "@/database/connection";
 import { lockUniqueId } from "@/database/checking";
 import { getRegistrationSession } from "@/database/lib/registrationReceipt";
+import { updateRegistration } from "@/database/registration";
 
 
 export async function POST(request: Request) {
@@ -174,7 +175,54 @@ export async function POST(request: Request) {
         });
     }
 
-
+// we are using request.json() inorder to grab the information from the request, we will send a JSON() and match the names to fill in our variables.
     export async function PATCH(request:Request){
-        
+        let data; 
+        try {
+            data = await request.json();
+        } catch {
+            return Response.json(
+                { message: "Request must contain valid JSON." },
+                { status: 400 }
+            );
+        }
+
+        const registrationId = data.registrationId;
+        const action = data.action;
+
+        if (action ! == "confirm" && action !== "cancel"){
+            return Response.json(
+                {message: "Invalid action"},
+                {status: 400}
+            );
+        }
+
+        if(
+            typeof registrationId !== "number" || 
+            !Number.isSafeInteger(registrationId) ||
+            registrationId <= 0
+        ){
+            return Response.json(
+                {message: "Invalid registration ID"},
+                {status: 400}
+            );
+        }
+
+        try{
+        const registration = await updateRegistration(registrationId,action);
+        if(!registration){
+            return Response.json(
+                {message: "Registration not found"},
+                {status: 404}
+            )
+        }
+        } catch{
+            return Response.json(
+                {
+                    message: "This did not save, there was a problem"
+                },
+                {status: 500}
+            )
+        }
+        return Response.json({message: "All is good"});
     }
