@@ -31,7 +31,7 @@ export default function adminCards(    {
                                     headers: { "Content-Type": "application/json" },
                                     body: JSON.stringify({
                                         registrationId,
-                                        action: "confirm"
+                                        action:"confirm"
                                     })
                                 });
                                 const data = await response.json()

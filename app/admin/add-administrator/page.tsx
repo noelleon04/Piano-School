@@ -2,6 +2,7 @@
 
 import AdminBar from "@/app/Testing/AdminPage/navbar";
 import styles from "./page.module.css";
+import { METHODS } from "http";
 
 export default function AddAdministratorPage() {
     return (
@@ -24,7 +25,22 @@ export default function AddAdministratorPage() {
                         <div><h2 id="account-heading">Account details</h2><p>Username and password</p></div>
                     </div>
                     {/* Prevent native submission until account creation is implemented. */}
-                    <form className={styles.form} onSubmit={(event) => event.preventDefault()}>
+                    <form className={styles.form} onSubmit={async (event) =>{
+                        event.preventDefault();
+                        const formData = new FormData(event.currentTarget);
+                        try{
+                            const response = await fetch("/api/admin", {method: "POST", body: formData})
+                            const data = await response.json();
+                            if(!response){
+                                alert(data.message)
+                            }else{
+                                alert("YAY");
+                            }
+                        }catch(error){
+                            console.log(error);
+                            alert("something went wrong");
+                        }
+                    }}>
                         <div className={styles.field}>
                             <label htmlFor="admin-username">Username</label>
                             <input id="admin-username" name="username" type="text" autoComplete="username" autoCapitalize="none" spellCheck={false} placeholder="Enter a username" />
@@ -37,6 +53,8 @@ export default function AddAdministratorPage() {
                             <label htmlFor="admin-confirm-password">Confirm password</label>
                             <input id="admin-confirm-password" name="confirmPassword" type="password" autoComplete="new-password" placeholder="Re-enter the password" />
                         </div>
+                        <button className={styles.reserveButton} type = "submit">SUBMIT</button>
+
                     </form>
                 </section>
             </main>
