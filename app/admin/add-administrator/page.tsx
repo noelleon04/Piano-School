@@ -31,7 +31,7 @@ export default function AddAdministratorPage() {
                         try{
                             const response = await fetch("/api/admin", {method: "POST", body: formData})
                             const data = await response.json();
-                            if(!response){
+                            if(!response.ok){
                                 alert(data.message)
                             }else{
                                 alert("YAY");

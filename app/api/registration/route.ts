@@ -190,7 +190,7 @@ export async function POST(request: Request) {
         const registrationId = data.registrationId;
         const action = data.action;
 
-        if (action !== "confirm" && action !== "cancel"){
+        if (action !== "confirm" && action !== "cancel" && action !== "finish" ){
             return Response.json(
                 {message: "Invalid action"},
                 {status: 400}

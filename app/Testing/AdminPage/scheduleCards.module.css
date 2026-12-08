@@ -101,6 +101,34 @@
   border-radius: 2px;
 }
 
+.endLessonButton {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.endLessonButton:hover {
+  border-color: #fca5a5;
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.endLessonButton:active {
+  background: #bfdbfe;
+}
+
+.endLessonButton:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
 @media (max-width: 640px) {
   .card {
     padding: 16px;

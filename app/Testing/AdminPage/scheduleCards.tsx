@@ -1,9 +1,10 @@
 import type { scheduleCardProp } from "./admin.types";
 import styles from "./scheduleCards.module.css";
+import { useRouter } from "next/navigation";
 
 export default function ScheduleCards({
   courseName,
-  dayOfWeek,
+  registrationId,
   scheduleTime,
   studentName,
   contactFirstName,
@@ -12,7 +13,8 @@ export default function ScheduleCards({
   phone,
 }: scheduleCardProp) {
   const parentName = `${contactFirstName} ${contactLastName}`.trim();
-
+  const router = useRouter();
+  
   return (
     <article className={styles.card}>
       <div className={styles.timePanel}>
@@ -40,6 +42,28 @@ export default function ScheduleCards({
           </div>
         </dl>
       </div>
+      <button type="button" className={styles.endLessonButton} onClick = {async ()=>{
+        try{
+          const response = await fetch("/api/registration", {
+            method:"PATCH", 
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(
+              { registrationId,
+                action:"finish"}
+            )
+          })
+          const data = await response.json()
+          if(!response.ok){
+            alert(data.message)
+          }else{
+              router.refresh()
+          }
+        }
+        catch(error){
+          alert(error);
+        }
+      }}
+      >End Weekly Session</button>
     </article>
   );
 }

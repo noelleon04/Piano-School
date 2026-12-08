@@ -86,8 +86,14 @@ export async function getConfirmation(): Promise<scheduleCardProp[]>{
     return transformedCourses;
 }
 
-export async function updateRegistration(registrationId: number, action: "confirm"| "cancel"){
-    const status = action === "confirm" ? "confirmed" : "cancelled";
+export async function updateRegistration(registrationId: number, action: "confirm"| "cancel" | "finish"){
+    const statuses = {
+        confirm : "confirmed",
+        cancel: "cancelled",
+        finish: "ended"
+    }
+
+    const status = statuses[action]
 
     const result = await database.query(
         `UPDATE registration
