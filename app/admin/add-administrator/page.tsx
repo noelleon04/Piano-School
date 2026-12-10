@@ -2,7 +2,6 @@
 
 import AdminBar from "@/app/Testing/AdminPage/navbar";
 import styles from "./page.module.css";
-import { METHODS } from "http";
 
 export default function AddAdministratorPage() {
     return (
@@ -28,13 +27,15 @@ export default function AddAdministratorPage() {
                     <form className={styles.form} onSubmit={async (event) =>{
                         event.preventDefault();
                         const formData = new FormData(event.currentTarget);
+                        const form = event.currentTarget;
                         try{
                             const response = await fetch("/api/admin", {method: "POST", body: formData})
                             const data = await response.json();
                             if(!response.ok){
                                 alert(data.message)
                             }else{
-                                alert("YAY");
+                                alert(data.message)
+                                form.reset()
                             }
                         }catch(error){
                             console.log(error);

@@ -1,0 +1,49 @@
+import * as argon2 from "argon2"
+import { checkAdmin } from "@/database/adminRegister";
+import checkLogin from "@/database/lib/adminReceipt";
+
+export async function POST (request:Request){
+    const data = await request.formData();
+
+    const username = data.get("username");
+    const password = data.get("password");
+
+    const loginInfo = await checkAdmin(username as string);
+
+    if(!loginInfo){
+        return Response.json(
+            {message: "Something wrong with your userName"},
+            {status: 401}
+        )
+    }
+
+    const passwordMatches = await argon2.verify(
+         loginInfo.password_hash,
+         password as string
+    );
+
+    if(!passwordMatches){
+        return Response.json(
+            { message: "Invalid username or password." },
+            { status: 401 }
+        )
+    }
+
+    const session = await checkLogin();
+
+    try{
+        session.loginComplete = true;
+        await session.save();
+    }
+    catch(error){
+        return Response.json(
+            { message: "There was something wrong" },
+            { status: 401 }
+        )
+    }
+
+    return Response.json({
+            message: "Welcome!",
+        });
+
+}

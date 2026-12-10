@@ -1,5 +1,6 @@
 
 import { addAdmin } from "@/database/adminRegister";
+import * as argon2 from "argon2"
 
 function hasCaptial(password: string){
     for(const letter of password){
@@ -72,8 +73,10 @@ export async function POST (request:Request) {
         )
     }
 
+    const hash = await argon2.hash(password);
+
     try{
-        const adminRegister = await addAdmin(username,password);
+        const adminRegister = await addAdmin(username,hash);
         if(!adminRegister){
             return Response.json(
                 {message: "username and password not found"},
@@ -85,12 +88,12 @@ export async function POST (request:Request) {
         console.log(error);
               return Response.json(
                 {
-                    message: "This did not save, there was a problem"
+                    message: "This did not save, The User name you have entered might be the same"
                 },
                 {status: 500}
             )
     }
 
     
-    return Response.json({message: "Good Job"})
+    return Response.json({message: `You have successfully added ${username} to the system`})
 }

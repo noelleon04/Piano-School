@@ -2,8 +2,11 @@
 
 import Link from "next/link";
 import styles from "./login.module.css";
+import { useRouter } from "next/navigation";
+
 
 export default function AdminLoginPage() {
+    const router = useRouter();
     return (
         <div className={styles.page}>
             <header className={styles.header}>
@@ -23,7 +26,26 @@ export default function AdminLoginPage() {
                     </div>
 
                     {/* Interface only: prevent the browser from submitting credentials. */}
-                    <form className={styles.form} onSubmit={(event) => event.preventDefault()}>
+                    <form className={styles.form} onSubmit={ async (event) => {
+                        event.preventDefault();
+                        const formData = new FormData(event.currentTarget); 
+                        const form = event.currentTarget;
+                        try{
+                            const response = await fetch("/api/admin/login",{method:"POST", body:formData})
+                            const data = await response.json();
+                            if(!response){
+                                alert(data.message);
+                            }else{
+                                alert(data.message);
+                                form.reset();
+                                router.replace("/Testing/AdminPage")
+                            }
+                        }catch(error){
+                            console.log(error);
+                            alert("something went wrong");
+                        }
+
+                    }}>
                         <div className={styles.field}>
                             <label htmlFor="admin-username">Username</label>
                             <input
@@ -48,7 +70,7 @@ export default function AdminLoginPage() {
                             />
                         </div>
 
-                        <button type="button" className={styles.loginButton}>Log in</button>
+                        <button type="submit" className={styles.loginButton}>Log in</button>
                     </form>
                 </section>
                 <p className={styles.footer}>PianoSchool Administration</p>
