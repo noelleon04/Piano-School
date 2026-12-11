@@ -1,5 +1,6 @@
 
 import { addAdmin } from "@/database/adminRegister";
+import checkLogin from "@/database/lib/adminReceipt";
 import * as argon2 from "argon2"
 
 function hasCaptial(password: string){
@@ -23,6 +24,15 @@ function hasSepcialCharacter(password:string){
 }
 
 export async function POST (request:Request) {
+    const session = await checkLogin();
+
+    if (session.loginComplete !== true) {
+        return Response.json(
+            { message: "Please log in before adding an administrator." },
+            { status: 401 }
+        );
+    }
+
     const data = await request.formData();
     
     const username = data.get("username")

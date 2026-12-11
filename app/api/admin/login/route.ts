@@ -8,8 +8,22 @@ export async function POST (request:Request){
     const username = data.get("username");
     const password = data.get("password");
 
-    const loginInfo = await checkAdmin(username as string);
+    if (
+        typeof username !== "string" ||
+        username.trim() === "" ||
+        username.length > 50 ||
+        typeof password !== "string" ||
+        password.length === 0
+    ) {
+        return Response.json(
+            { message: "Please enter a valid username and password." },
+            { status: 400 }
+        );
+    }
 
+
+    const loginInfo = await checkAdmin(username);
+    
     if(!loginInfo){
         return Response.json(
             {message: "Something wrong with your userName"},
