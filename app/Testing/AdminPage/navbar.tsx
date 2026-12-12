@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "./navbar.module.css";
+import { NavProps } from "./admin.types";
 
-export default function AdminBar() {
+export default function AdminBar({userName} : NavProps ) {
     const pathname = usePathname();
     return (
         <header className={styles.header}>
@@ -18,6 +19,7 @@ export default function AdminBar() {
                     <span className={styles.label}>Confirmed Classes</span>
                     <span className={styles.label}>Students</span>
                     <Link href="/admin/add-administrator" aria-current={pathname === "/admin/add-administrator" ? "page" : undefined} className={styles.link}>Add administrator</Link>
+                    <button className = {styles.link}><span className ={styles.userNameLabel}>Welcome: {userName}</span><span className = {styles.logout}>Log Out</span></button>
                 </nav>
             </div>
         </header>

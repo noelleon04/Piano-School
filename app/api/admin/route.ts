@@ -41,7 +41,7 @@ export async function POST (request:Request) {
 
     console.log(username);
 
-    if(typeof username !== "string" || username.trim() === "" || username.trim().length > 100  ){
+    if(typeof username !== "string" || username.trim() === "" || username.trim().length > 50  ){
         return Response.json(            
             {message:"Your username is not formatted properly"},
             {status: 400}

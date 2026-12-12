@@ -33,7 +33,7 @@ export async function POST (request:Request){
 
     const passwordMatches = await argon2.verify(
          loginInfo.password_hash,
-         password as string
+         password
     );
 
     if(!passwordMatches){
@@ -46,6 +46,7 @@ export async function POST (request:Request){
     const session = await checkLogin();
 
     try{
+        session.userName = username;
         session.loginComplete = true;
         await session.save();
     }

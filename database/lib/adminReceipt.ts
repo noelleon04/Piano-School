@@ -4,6 +4,7 @@ import { getIronSession } from "iron-session";
 
 //define the type for the login
 type Login = {
+    userName : string;
     loginComplete : boolean;
 }
 

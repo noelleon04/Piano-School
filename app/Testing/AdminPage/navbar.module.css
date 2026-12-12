@@ -18,3 +18,33 @@
     .navigation { gap: 2px; }
     .link, .label { padding: 10px; font-size: 13px; }
 }
+
+button.link{
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+    width:100px;
+}
+
+.userNameLabel{
+    position:absolute;
+}
+.logout{
+    position:absolute;
+    opacity:0;
+    transform:translateY(-10);
+    transition: transform 200ms ease;
+
+}
+
+button.link:hover{
+    .userNameLabel{opacity: 0;}
+    .logout{
+        opacity:1;
+        align-items: center;
+        transform:translateY(0);
+    }
+}
+
+

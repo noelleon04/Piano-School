@@ -19,7 +19,7 @@ const dayOrder = [
     "Sunday",
 ];
 
-export default function AdminPage( {registrationCards , scheduleCards}: allAdminProps ) {
+export default function AdminPage( {registrationCards , scheduleCards, userName}: allAdminProps ) {
 
     const uniqueDays = [...new Set(scheduleCards.map((schedule)=>{
         return schedule.dayOfWeek
@@ -55,7 +55,7 @@ export default function AdminPage( {registrationCards , scheduleCards}: allAdmin
     // we use the indexOf () it finds the index matching the value in the array of dayOrder and compare the 2
     return(
     <div>
-        <AdminBar></AdminBar>
+        <AdminBar userName = {userName}></AdminBar>
         <div className = {styles.registrationSection}>
             <h1>Registrations to review</h1>
             <div className = {styles.cardDiv}>

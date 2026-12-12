@@ -13,6 +13,7 @@ export type AdminCardProp = {
 export type allAdminProps = {
     registrationCards : AdminCardProp[];
     scheduleCards : scheduleCardProp[];
+    userName: string;
 
 }
 
