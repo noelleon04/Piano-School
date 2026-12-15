@@ -30,6 +30,7 @@ export default function AdminLoginPage() {
                         event.preventDefault();
                         const formData = new FormData(event.currentTarget); 
                         const form = event.currentTarget;
+                        formData.set("action", "login");
                         try{
                             const response = await fetch("/api/admin/login",{method:"POST", body:formData})
                             const data = await response.json();
