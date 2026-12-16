@@ -1,5 +1,6 @@
 import styles from "./page.module.css";
 import PianoExplorer from "./Components/PianoExplorer/PianoExplorer";
+import MainNavBar from "./mainNavBar";
 
 
 const processSteps = [
@@ -20,31 +21,7 @@ const processSteps = [
   },
 ];
 
-function BrandMark() {
-  return (
-    <svg
-      aria-hidden="true"
-      className={styles.brandMark}
-      viewBox="0 0 48 48"
-      fill="none"
-    >
-      <path
-        d="M29 8c-8 2-12 8-9 14 3 5 11 3 13 9 2 7-4 11-12 9"
-        stroke="currentColor"
-        strokeWidth="3"
-        strokeLinecap="round"
-      />
-      <path
-        d="M16 16c8-3 17 1 18 8M12 24c7-3 17 0 20 7M13 32c7-2 13 0 16 5"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        opacity=".55"
-      />
-      <path d="m28 36 9 5-11 3 2-8Z" fill="var(--coral)" />
-    </svg>
-  );
-}
+
 
 function PianoArtwork() {
   return (
@@ -95,30 +72,7 @@ export default function Home() {
   return (
     <div className={styles.page} id="top">
 
-      <header className={styles.siteHeader}>
-        <div className={styles.headerInner}>
-          <a className={styles.brand} href="#top" aria-label="Daycare Enrichment Concept home">
-            <BrandMark />
-            <span>
-              Daycare enrichment
-              <strong>concept</strong>
-            </span>
-          </a>
-
-          <nav className={styles.navigation} aria-label="Primary navigation">
-            <a className={styles.activeNav} href="#program">
-              Program
-            </a>
-            <a href="#how-it-works">How it works</a>
-            <a href="#about">About</a>
-            <a href="#questions">Questions</a>
-          </nav>
-
-          <a className={styles.headerCta} href="#interest">
-            View program status
-          </a>
-        </div>
-      </header>
+      <MainNavBar></MainNavBar>
 
       <main id="main-content">
         <section className={styles.hero} id="program" aria-labelledby="hero-title">
@@ -228,7 +182,6 @@ export default function Home() {
 
       <footer className={styles.footer}>
         <a className={styles.brand} href="#top" aria-label="Back to the top">
-          <BrandMark />
           <span>
             Daycare enrichment
             <strong>concept</strong>

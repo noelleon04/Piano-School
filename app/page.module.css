@@ -15,9 +15,11 @@
 
 
 .siteHeader {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 10;
-  border-bottom: 1px solid rgb(35 53 83 / 8%);
+  background-color: var(--cream);
+
 }
 
 .headerInner,
@@ -38,6 +40,7 @@
   align-items: center;
   min-height: 6.75rem;
   gap: 2rem;
+  border-bottom: 2px solid rgb(35 53 83 / 25%);
 }
 
 .brand {
@@ -70,8 +73,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(1.25rem, 3vw, 3rem);
-  font-size: 0.9rem;
+  gap: clamp(1.25rem, 3vw, 5rem);
+  font-size: 1.0rem;
 }
 
 .navigation a,
@@ -622,4 +625,16 @@
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+
+.linkContainer{
+  position:relative;
+}
+
+.cat{
+  position: absolute;
+  right:100%;
+  top:25%;
+
 }
