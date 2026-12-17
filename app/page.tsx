@@ -22,52 +22,6 @@ const processSteps = [
 ];
 
 
-
-function PianoArtwork() {
-  return (
-    <svg
-      aria-hidden="true"
-      className={styles.artwork}
-      viewBox="0 0 520 520"
-      fill="none"
-    >
-      <rect width="520" height="520" rx="54" fill="#FFF8EA" />
-      <circle cx="131" cy="128" r="74" fill="#42B5AA" />
-      <circle cx="345" cy="191" r="38" fill="#FA5743" />
-      <path d="M181 29h67v66a67 67 0 0 1-67-66Z" fill="#FFB62D" />
-      <path d="m216 29 32 1-32 34V29Z" fill="#18324E" />
-      <path d="M45 41c18-20 50-10 48 12-2 18-26 16-37 32-14 20-39-15-11-44Z" fill="#222A4B" />
-      <path d="M387 37c0-15 24-15 24 0v17c30 8 31 48 6 59l-6 2v22c0 16-24 16-24 0V37Z" fill="#222A4B" />
-      <circle cx="451" cy="94" r="10" fill="#F49C77" />
-      <circle cx="108" cy="85" r="7" fill="#FFBC2F" />
-      <circle cx="144" cy="99" r="7" fill="#FFBC2F" />
-      <circle cx="162" cy="131" r="7" fill="#FFF3CC" />
-      <circle cx="119" cy="148" r="7" fill="#FFBC2F" />
-      <circle cx="82" cy="133" r="7" fill="#FFF3CC" />
-      <circle cx="138" cy="166" r="7" fill="#FFF3CC" />
-      <rect x="355" y="69" width="56" height="90" rx="5" transform="rotate(-7 355 69)" fill="#32AAA2" />
-      <rect x="372" y="90" width="25" height="66" rx="4" transform="rotate(-2 372 90)" fill="#FA5743" />
-      <rect x="420" y="29" width="58" height="24" rx="4" transform="rotate(28 420 29)" fill="#F6A27A" />
-      <circle cx="474" cy="174" r="21" fill="#42B5AA" />
-      <rect x="74" y="238" width="369" height="138" rx="12" fill="#FFFDF4" stroke="#F3CF65" strokeWidth="5" />
-      <path d="M109 238v138M145 238v138M181 238v138M217 238v138M253 238v138M289 238v138M325 238v138M361 238v138M397 238v138" stroke="#7ACBC4" strokeWidth="3" />
-      <path d="M132 238h24v72c0 10-5 15-12 15s-12-5-12-15v-72ZM204 238h24v72c0 10-5 15-12 15s-12-5-12-15v-72ZM276 238h24v72c0 10-5 15-12 15s-12-5-12-15v-72ZM348 238h24v72c0 10-5 15-12 15s-12-5-12-15v-72Z" fill="#222A4B" />
-      <path d="m28 247 43-42 42 45-49 39-36-42Z" fill="#FFB62D" />
-      <rect x="432" y="223" width="43" height="78" rx="18" transform="rotate(-48 432 223)" fill="#222A4B" />
-      <rect x="24" y="324" width="43" height="77" rx="15" transform="rotate(-46 24 324)" fill="#222A4B" />
-      <path d="M22 458c0-13 14-19 24-11l65 55H22v-44Z" fill="#FA5743" />
-      <path d="m452 414 23 2-17 85-31-2 25-85ZM491 410h19v91h-35l16-91Z" fill="#FFB62D" />
-      <rect x="155" y="420" width="177" height="23" rx="11.5" fill="#45B4AA" />
-      <rect x="181" y="451" width="137" height="18" rx="9" fill="#F49C77" />
-      <path d="M178 432h132" stroke="#FFF8EA" strokeWidth="5" strokeDasharray="5 8" />
-      <circle cx="28" cy="182" r="15" fill="#F4A172" />
-      <circle cx="298" cy="97" r="12" fill="#222A4B" />
-      <circle cx="317" cy="132" r="11" fill="#FA5743" />
-      <path d="m163 207 42-38 10 11-42 38-10-11ZM313 220c13 26 30 28 49 6" stroke="#F49C77" strokeWidth="9" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 export default function Home() {
   return (
     <div className={styles.page} id="top">
@@ -95,9 +49,7 @@ export default function Home() {
           </div>
 
           <div className={styles.artworkFrame}>
-            <PianoArtwork />
-            <span className={`${styles.spark} ${styles.sparkOne}`} aria-hidden="true" />
-            <span className={`${styles.spark} ${styles.sparkTwo}`} aria-hidden="true" />
+            <img src="/images/girlPiano.jpg" className ={styles.artwork}></img>
           </div>
         </section>
 
