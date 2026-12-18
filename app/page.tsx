@@ -1,6 +1,7 @@
 import styles from "./page.module.css";
 import PianoExplorer from "./Components/PianoExplorer/PianoExplorer";
 import MainNavBar from "./mainNavBar";
+import HeroSection from "./hero";
 
 
 const processSteps = [
@@ -29,30 +30,7 @@ export default function Home() {
       <MainNavBar></MainNavBar>
 
       <main id="main-content">
-        <section className={styles.hero} id="program" aria-labelledby="hero-title">
-          <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>A playful first step into music.</p>
-            <h1 id="hero-title">Piano enrichment at daycare.</h1>
-            <p className={styles.heroIntro}>
-              A proposed piano enrichment experience designed for the daycare setting.
-              Program details are still being developed.
-            </p>
-            <div className={styles.heroActions}>
-              <a className={styles.primaryCta} href="#interest">
-                View program status
-                <span aria-hidden="true">→</span>
-              </a>
-              <a className={styles.textLink} href="#how-it-works">
-                See how it works
-              </a>
-            </div>
-          </div>
-
-          <div className={styles.artworkFrame}>
-            <img src="/images/girlPiano.jpg" className ={styles.artwork}></img>
-          </div>
-        </section>
-
+        <HeroSection></HeroSection>
         <section className={styles.programSection} aria-labelledby="program-heading">
           <div className={styles.sectionHeading}>
             <p className={styles.sectionLabel}>The program concept</p>

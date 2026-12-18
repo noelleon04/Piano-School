@@ -219,22 +219,99 @@
   font-size: 0.9rem;
 }
 
-.artworkFrame {
+.pictureFrame{
   position: relative;
   width: 100%;
-  align-self: stretch;
-  overflow: hidden;
+  aspect-ratio: 1;
 }
-
-.artwork {
+.artworkFrame {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+  border-radius: 5%;
+  height: 115%;
+  transform: translateY(-2rem)
+}
+/* .artwork {
+  position:absolute;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 24% center;
+} */
+
+.left{
+  transition: transform ease-in-out 1000ms;
+  transform:translateX(-100%);
+  position:absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 24% center;
+}
+.center{
+  transition: transform ease-in-out 1000ms;
+  transform:translateX(0%);
+  position:absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 24% center;
 }
 
+.right{
+  transform:translateX(100%);
+  position:absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 24% center;
+}
 
+.opacityZero {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 24% center;
+  opacity:0;
+}
+.spark{
+  position:absolute;
+  border-radius:50%;
+  aspect-ratio: 1;
+  transform: translateY(-2rem)
+}
+
+.sparkOne{
+  width:4%;
+  background: var(--coral);
+  top: -7%;
+  right: 13%;
+
+
+}
+
+.sparkTwo{
+  width:4%;
+  background: var(--teal);
+  top: 9%;
+  left: -7%;
+}
+
+.sparkThree{
+  width: 4%;
+  background: var(--ink);
+  top: 73%;
+  right: -6%;
+}
+
+.otter {
+  position: absolute;
+  width: 35%;
+  bottom: -12%;
+  left: -20%;
+}
 
 .programSection,
 .questionsSection {

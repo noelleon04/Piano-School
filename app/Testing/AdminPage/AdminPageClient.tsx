@@ -41,6 +41,7 @@ export default function AdminPage( {registrationCards , scheduleCards, userName}
 
         setDay(uniqueDays[nextIndex] as uniqueDays);
     }
+    // we use the indexOf () it finds the index matching the value in the array of dayOrder and compare the 2
 
       function  prevDay (){
         let currentIndex = uniqueDays.indexOf(daySelected);
@@ -52,7 +53,6 @@ export default function AdminPage( {registrationCards , scheduleCards, userName}
 
 
 
-    // we use the indexOf () it finds the index matching the value in the array of dayOrder and compare the 2
     return(
     <div>
         <AdminBar userName = {userName}></AdminBar>
