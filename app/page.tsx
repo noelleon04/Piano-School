@@ -33,8 +33,8 @@ export default function Home() {
         <HeroSection></HeroSection>
         <section className={styles.programSection} aria-labelledby="program-heading">
           <div className={styles.sectionHeading}>
-            <p className={styles.sectionLabel}>The program concept</p>
-            <h2 id="program-heading">Music, creativity, and a thoughtful daycare fit.</h2>
+            <p className={styles.sectionLabel}>Our teaching philosophy</p>
+            <h2 id="program-heading">We help students discover the joy of music through play.</h2>
           </div>
           <PianoExplorer />
         </section>

@@ -25,7 +25,7 @@ export default function HeroSection(){
         const nextIndex = (currentIndex +1 ) % pictures.length;
         const timer = setTimeout(()=>{
             setPicIndex(nextIndex);
-        },2000);
+        },20000);
         // this is the cleanup, whenever something is rendered, it is telling the react state that when it finishes, clear the timer so that there is only one timer.
         return ()=>{
             clearTimeout(timer);

@@ -7,24 +7,28 @@ const blackKeys = ["fSharp", "gSharp", "aSharp"] as const;
 
 const pianoContent = {
   F: {
-    title: "Music discovery",
+    title: "Joy of Learning",
     description:
-      "Beginner piano activities are part of the proposal. The exact repertoire and lesson format remain to be confirmed.",
+      "To inspire a lifelong love of learning through playful experiences that spark curiosity, encourage creativity and make every discovery exciting.",
+    tagline: "Wonder. Explore. Create.",
   },
   G: {
-    title: "Creative play",
+    title: "Learn Through Play",
     description:
-      "The concept explores how first musical steps could feel playful in a daycare setting. No final activity plan is confirmed.",
+      "To make learning a joyful adventure where children actively participate, explore new ideas and develop meaningful skills through play.",
+    tagline: "Play. Discover. Grow.",
   },
   A: {
-    title: "Daycare fit",
+    title: "Confidence Through Discovery",
     description:
-      "Timing, group size, staffing, classroom setup, and any enrolment process are all still to be confirmed.",
+      "To create a warm and engaging environment where children feel confident trying new things, expressing themselves and celebrating every little achievement.",
+    tagline: "Try. Shine. Celebrate.",
   },
   B: {
-    title: "Program status",
+    title: "Making Learning Meaningful",
     description:
-      "This piano enrichment concept is still in development. Program details remain to be confirmed before anything is offered to families.",
+      "To bring fun and education together through interactive experiences that nurture curiosity, build confidence and help every child grow at their own pace.",
+    tagline: "Listen. Connect. Express.",
   },
 } as const;
 
@@ -101,7 +105,7 @@ export default function PianoExplorer() {
         <h3>{selectedContent.title}</h3>
         <p className={styles.detailCopy}>{selectedContent.description}</p>
         <p className={styles.detailStatus}>
-          Proposal details still in development
+          {selectedContent.tagline}
         </p>
       </article>
     </section>
