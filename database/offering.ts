@@ -1,6 +1,6 @@
 import "server-only"
 import { database } from "./connection";
-import { Offering } from "@/app/Testing/CourseBooks/CourseBook.types";
+import { Offering } from "@/app/Components/CourseBooks/CourseBook.types";
 
 import { QueryResultRow } from "pg";
 

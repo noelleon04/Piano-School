@@ -1,7 +1,7 @@
 "use client";
-import { signupProp } from "../CourseBooks/CourseBook.types"
+import { signupProp } from "../../Components/CourseBooks/CourseBook.types"
 import styles from "./signup.module.css"
-import { daysOfWeek } from "../CourseBooks/CourseBook.types";
+import { daysOfWeek } from "../../Components/CourseBooks/CourseBook.types";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";

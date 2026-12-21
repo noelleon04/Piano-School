@@ -1,6 +1,6 @@
 import "server-only"
 import { database } from "./connection"
-import { ColourTheme, Course } from "@/app/Testing/CourseBooks/CourseBook.types";
+import { ColourTheme, Course } from "@/app/Components/CourseBooks/CourseBook.types";
 
 
 

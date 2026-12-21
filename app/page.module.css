@@ -327,6 +327,8 @@
   margin-bottom: 3rem;
 }
 
+
+
 .sectionHeading h2,
 .processIntro h2,
 .aboutCopy h2,
@@ -402,15 +404,22 @@
 
 .processSection {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  padding-block: clamp(5rem, 9vw, 8rem);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  justify-items: center;
+  padding-block: clamp(3rem, 5vw, 5rem);
   border-top: 1px solid rgb(35 53 83 / 9%);
-  gap: clamp(3rem, 9vw, 8rem);
+  gap: 2rem;
+}
+
+.processIntro {
+  grid-column: 1 / -1;
+  text-align: left;
+  justify-self: start;
 }
 
 .processIntro > p:last-child {
-  max-width: 34rem;
-  margin-top: 1.5rem;
+  max-width: 45rem;
+  margin: 1rem 0 0;
 }
 
 .processList {
@@ -697,4 +706,17 @@
   right:100%;
   top:25%;
 
+}
+
+@media (max-width: 1050px) {
+  .processSection {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .processSection {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
 }

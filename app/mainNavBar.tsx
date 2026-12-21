@@ -8,7 +8,7 @@ const navLinks = [
         href: "#program"
     },
     {   
-        linkName: "About Me",
+        linkName: "Philosophy",
         href: "#how-it-works"
     },
 
