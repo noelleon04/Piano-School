@@ -17,6 +17,10 @@ export type allAdminProps = {
 
 }
 
+export type NavProps = { 
+    userName : string;
+}
+
 export type registrationResult ={
     registration_id: number;
     course_title: string;

@@ -5,26 +5,8 @@
        import OpenBook from "./Components/CourseBooks/openBook";
        import { CourseId } from "./Components/CourseBooks/CourseBook.types";
        import { CourseProp } from "./Components/CourseBooks/CourseBook.types";
-
-
-
-    const processSteps = [
-        {
-        title: "Shape the concept",
-        description:
-        "Explore suitable ages, the learning environment, and the goals a daycare may want the program to support.",
-        },
-        {
-            title: "Plan together",
-            description:
-            "Consider a practical format around space, scheduling, group size, equipment, and staffing.",
-        },
-         {
-            title: "Confirm the details",
-            description:
-            "Confirm what information and approvals would be needed before any program could be offered to families.",
-        },
-    ];
+       import Wave from "./Components/wave/wave";
+       import Image from "next/image";
     
     export default function MainCourses({Courses, Offerings}:CourseProp){
             const [idSelected, setId] = useState<CourseId>("English");
@@ -36,23 +18,27 @@
                     return <p>Course not Found.</p>
                 }else{
         return(
-            <section className={styles.processSection} id="courses" aria-labelledby="courses offered">
-                <div className={styles.processIntro}>
-                    <p className={styles.sectionLabel}>Our Courses</p>
-                    <h2 id="process-heading">Discover new passions. Build skills for life.</h2>
-                    <p>
-                        From music and mathematics to language and creative exploration, our courses are designed to spark curiosity, 
-                        build confidence, and nurture a lifelong love of learning.
-                    </p>
-                </div>
-                      <OpenBook
+
+            <div className ={styles.courseBackground}>
+                <Wave></Wave>
+                <div className = {styles.courseContent}>
+                    <section className={styles.processSection} id="courses" aria-labelledby="courses offered">
+                        <div className={styles.processIntro}>
+                            <Image className={styles.courseOwl} src="/Images/owl.webp" width={400} height={438} alt="" />
+                            <p className={styles.sectionLabel}>Our Courses</p>
+                            <h2 id="process-heading">Discover new passions. Build skills for life.</h2>
+                            <p>
+                                From music and mathematics to language and creative exploration, our courses are designed to spark curiosity, build confidence, and nurture a lifelong love of learning.
+                            </p>
+                        </div>
+                        <OpenBook
                             courseId={idSelected}
                             courseDetails={selectedBook.courseDetail}
                             isOpen={isOpen}
                             OfferingArray={Offerings}
                             onclick={() => setOpen(false)}
                           />
-                    {Courses.map((course)=>{
+                        {Courses.map((course)=>{
                         const courseId = course.courseId
                           return (
                                     <CourseBook
@@ -66,7 +52,13 @@
                                     />
                                 );
                     })}
-            </section>
+                    </section>
+                </div>
+                <Wave></Wave>
+
+         </div>
+
+           
         )
     }}
       

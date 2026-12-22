@@ -46,7 +46,7 @@ export default function MainNavBar(){
             })}
           </nav>
 
-          <a className={styles.headerCta} href="#interest">
+          <a className={styles.headerCta} href="#questions">
             View program status
           </a>
         </div>

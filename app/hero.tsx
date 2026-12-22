@@ -43,7 +43,7 @@ export default function HeroSection(){
               Program details are still being developed.
             </p>
             <div className={styles.heroActions}>
-              <a className={styles.primaryCta} href="#interest">
+              <a className={styles.primaryCta} href="#questions">
                 View program status
                 <span aria-hidden="true">→</span>
               </a>

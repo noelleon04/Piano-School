@@ -161,7 +161,7 @@ export async function POST(request: Request) {
         try {
             session.registrationComplete = true;
             await session.save();
-        } catch {
+        } catch(error) {
             return Response.json(
                 {
                     message:

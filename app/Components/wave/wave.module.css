@@ -1,0 +1,9 @@
+.wave {
+    display: block;
+    width: 100%;
+    height: clamp(48px, 7vw, 116px);
+}
+
+.wave:last-child {
+    transform: rotate(180deg);
+}
