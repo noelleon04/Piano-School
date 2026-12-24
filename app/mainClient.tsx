@@ -3,6 +3,7 @@ import PianoExplorer from "./Components/PianoExplorer/PianoExplorer";
 import MainNavBar from "./mainNavBar";
 import HeroSection from "./hero";
 import MainCourses from "./mainCourse";
+import StudentShowcasse from "./youtube";
 import { CourseProp } from "./Components/CourseBooks/CourseBook.types";
 import Image from "next/image";
 
@@ -43,6 +44,8 @@ export default function Home({Courses, Offerings}:CourseProp) {
             </p>
           </div>
         </section>
+
+        <StudentShowcasse></StudentShowcasse>
 
         <section className={styles.questionsSection} id="questions" aria-labelledby="questions-heading">
           <div className={styles.sectionHeading}>

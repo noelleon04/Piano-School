@@ -27,6 +27,7 @@
 .headerInner,
 .hero,
 .programSection,
+.performanceSection,
 .processSection,
 .aboutSection,
 .questionsSection,
@@ -330,7 +331,7 @@
 }
 
 @media (width > 960px) {
-  .programSection .sectionHeading {
+  .programSection .sectionHeading .performanceSection {
     max-width: 80%;
   }
 }
@@ -692,10 +693,112 @@
   }
 }
 
+.performanceVideo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  align-self: center;
+  border-radius: 25px;
+  overflow: hidden;
+  background-color: var(--coral);
+}
+
+.performanceSection{
+  display:grid;
+  grid-template-columns: 1fr 2fr;
+  padding-top: 128px;
+  padding-bottom:128px;
+  gap:50px;
+
+}
+
+.circles, .rectangle{
+  display: inline-block;
+  height: 10px;
+  border-radius: 999px;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.circles{
+  width:10px;
+  background-color: var(--teal);
+
+}
+
+.rectangle{
+  width: 32px;
+  background-color: var(--coral);
+}
+
+.showcaseBarContainer{
+  display:flex;
+  justify-content: center;
+  grid-column: 1/-1;
+}
+
+.showcaseBar button{
+  border: none;
+  cursor:pointer;
+  background:transparent;
+}
+
+.showcaseBar{
+  display:flex;
+  justify-content: center;
+  align-items:center;
+  gap: 15px;
+}
+
+.showcaseBar button:first-child{
+  margin-right: 30px;
+}
+
+.showcaseBar button:last-child{
+  margin-left:30px;
+}
+
+.performanceVideo iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.studentInfoDiv{
+  display:flex;
+  gap: 20px;
+  margin-top:30px;
+}
+
+.composerDescription{
+  display:flex;
+  margin-top: 30px;
+  flex-direction: column;
+  gap:20px;
+  
+}
+
+.studentInfoDiv{
+  display:flex;
+  align-items: center;
+}
+
+.musicSymbol{
+  background-color: var(--teal);
+  width:50px;
+  height:50px;
+  font-size: 30px;
+  border-radius:50%;
+  display:flex;
+  align-items: center;
+  justify-content: center;
+
+}
+
 @media (max-width: 720px) {
   .headerInner,
   .hero,
   .programSection,
+  .performanceSection,
   .processSection,
   .aboutSection,
   .questionsSection,
