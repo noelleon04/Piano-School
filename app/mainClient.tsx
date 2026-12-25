@@ -4,6 +4,7 @@ import MainNavBar from "./mainNavBar";
 import HeroSection from "./hero";
 import MainCourses from "./mainCourse";
 import StudentShowcasse from "./youtube";
+import Questions from "./questions";
 import { CourseProp } from "./Components/CourseBooks/CourseBook.types";
 import Image from "next/image";
 
@@ -19,10 +20,28 @@ export default function Home({Courses, Offerings}:CourseProp) {
 
       <main id="main-content">
         <HeroSection></HeroSection>
+        <section className={styles.programOptions} id="programs" aria-label="Our programs">
+          <div className={styles.programOption}>
+            <p className={styles.programTiming}>Ages 1–4 · During daycare hours</p>
+            <h2>Music Adventure</h2>
+            <p>Little ones explore music through rhythm and movement, from clapping a beat to swaying along with a melody.</p>
+            <Image src="/Images/owl.webp" width={400} height={438} alt="" />
+          </div>
+          <div className={styles.programOption}>
+            <p className={styles.programTiming}>Saturdays &amp; Sundays</p>
+            <h2>Weekend Programs</h2>
+            <p>Children can learn to play the piano or explore math, English and French in our weekend enrichment classes.</p>
+            <Image src="/Images/fox.webp" width={400} height={385} alt="" />
+          </div>
+        </section>
+
         <section className={styles.programSection} aria-labelledby="program-heading">
-          <div className={styles.sectionHeading}>
+          <div className={`${styles.sectionHeading} ${styles.philosophyHeading}`}>
             <p className={styles.sectionLabel}>Our teaching philosophy</p>
             <h2 id="program-heading">We help students discover the joy of music through play.</h2>
+            <button type="button" className={styles.primaryCta} disabled>
+              Explore our philosophy <span aria-hidden="true">→</span>
+            </button>
           </div>
           <PianoExplorer />
         </section>
@@ -42,32 +61,15 @@ export default function Home({Courses, Offerings}:CourseProp) {
               My favourite part of teaching kids is seeing their faces light up when they
               play a tune they recognize for the first time.
             </p>
+            <button type="button" className={styles.primaryCta} disabled>
+              More about me <span aria-hidden="true">→</span>
+            </button>
           </div>
         </section>
 
         <StudentShowcasse></StudentShowcasse>
 
-        <section className={styles.questionsSection} id="questions" aria-labelledby="questions-heading">
-          <div className={styles.sectionHeading}>
-            <Image className={styles.questionsFox} src="/Images/fox.webp" width={400} height={385} alt="" />
-            <p className={styles.sectionLabel}>Questions</p>
-            <h2 id="questions-heading">What is confirmed so far?</h2>
-          </div>
-          <div className={styles.faqGrid}>
-            <article>
-              <h3>Is registration open?</h3>
-              <p>No registration information is available yet. This page presents an early concept.</p>
-            </article>
-            <article>
-              <h3>What ages and schedule?</h3>
-              <p>Age groups, class times, and the final format still need to be confirmed.</p>
-            </article>
-            <article>
-              <h3>How much will it cost?</h3>
-              <p>No confirmed pricing is available. Any future rate would need to be shared before registration.</p>
-            </article>
-          </div>
-        </section>
+        <Questions></Questions>
 
         <section className={styles.interestSection} id="interest" aria-labelledby="interest-heading">
           <div>

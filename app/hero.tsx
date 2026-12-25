@@ -36,19 +36,20 @@ export default function HeroSection(){
     return(          
         <section className={styles.hero} id="program" aria-labelledby="hero-title">
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>A playful first step into music.</p>
-            <h1 id="hero-title">Piano enrichment at daycare.</h1>
+            <p className={styles.eyebrow}>Music &amp; Children’s Enrichment</p>
+            <h1 id="hero-title">A lifelong love of music starts here.</h1>
             <p className={styles.heroIntro}>
-              A proposed piano enrichment experience designed for the daycare setting.
-              Program details are still being developed.
+              Whether you’re learning piano yourself or choosing lessons for your child,
+              we balance play with structured practice at each student’s pace. We also
+              offer weekend classes in Math, English and French for children.
             </p>
             <div className={styles.heroActions}>
-              <a className={styles.primaryCta} href="#questions">
-                View program status
+              <a className={styles.primaryCta} href="#programs">
+                Explore Our Programs
                 <span aria-hidden="true">→</span>
               </a>
-              <a className={styles.textLink} href="#how-it-works">
-                See how it works
+              <a className={styles.textLink} href="#about">
+                Meet Your Teacher
               </a>
             </div>
           </div>

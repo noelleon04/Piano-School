@@ -26,12 +26,13 @@
 
 .headerInner,
 .hero,
+.programOptions,
 .programSection,
 .performanceSection,
 .processSection,
 .aboutSection,
-.questionsSection,
 .interestSection,
+.questionsSection,
 .footer {
   width: min(100% - 3rem, 76rem);
   margin-inline: auto;
@@ -162,7 +163,7 @@
 
 .hero h1 {
   max-width: 48rem;
-  font-size: clamp(3.25rem, 6vw, 5.9rem);
+  font-size: clamp(2.75rem, 5vw, 4.75rem);
   font-weight: 900;
   line-height: 0.95;
   letter-spacing: -0.055em;
@@ -172,10 +173,10 @@
 }
 
 .heroIntro {
-  max-width: 42rem;
-  margin-top: 2rem;
+  max-width: 36rem;
+  margin-top: 1.5rem;
   color: var(--ink-soft);
-  font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+  font-size: clamp(1rem, 1.35vw, 1.125rem);
   line-height: 1.65;
 }
 
@@ -316,18 +317,112 @@
   left: -20%;
 }
 
-.programSection,
-.questionsSection {
-  padding-block: clamp(5rem, 9vw, 8rem);
+.programOptions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+  scroll-margin-top: 8rem;
+}
+
+.programOption {
+  display: grid;
+  grid-template-columns: 1fr 27%;
+  align-content: center;
+  gap: 0.75rem 1rem;
+  padding: clamp(1.5rem, 2.6vw, 2.25rem);
+  border-radius: 2rem;
+  background: var(--ink);
+  color: var(--paper);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.programTiming {
+  color: #90e1d6;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.programOption:last-child .programTiming {
+  color: #ffb194;
+}
+
+.programOption h2 {
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.programOption img {
+  grid-area: 1 / 2 / 4 / 3;
+  place-self: center;
+  width: min(100%, 9rem);
+  height: auto;
+}
+
+@media (max-width: 960px) {
+  .programOptions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .programOption {
+    grid-template-columns: 1fr 24%;
+    padding: 1.25rem;
+  }
+
+  .programOption img {
+    grid-row: 1 / 3;
+  }
+
+  .programOption p:last-of-type {
+    grid-column: 1 / -1;
+  }
 }
 
 .programSection {
+  padding-block: clamp(5rem, 9vw, 8rem);
   border-top: 1px solid rgb(35 53 83 / 9%);
 }
 
 .sectionHeading {
   max-width: 47rem;
   margin-bottom: 3rem;
+}
+
+.philosophyHeading {
+  display: grid;
+  grid-template-columns: minmax(0, 47rem) auto;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: 2rem;
+  max-width: none;
+}
+
+.philosophyHeading .sectionLabel {
+  grid-column: 1 / -1;
+}
+
+.philosophyHeading button,
+.aboutCopy button {
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .philosophyHeading {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+
+  .philosophyHeading button {
+    margin-top: 1.5rem;
+  }
 }
 
 @media (width > 960px) {
@@ -337,6 +432,7 @@
 }
 
 .sectionHeading h2,
+.questionsSection h2,
 .processIntro h2,
 .aboutCopy h2,
 .interestSection h2 {
@@ -392,18 +488,18 @@
 }
 
 .programCard h3,
-.processList h3,
-.faqGrid h3 {
+.faqGrid h3,
+.processList h3 {
   margin-bottom: 0.8rem;
   font-size: 1.45rem;
   letter-spacing: -0.025em;
 }
 
 .programCard p,
+.faqGrid p,
 .processIntro > p:last-child,
 .processList p,
-.aboutCopy > p:last-child,
-.faqGrid p {
+.aboutCopy > p:last-of-type {
   color: var(--ink-soft);
   line-height: 1.7;
 }
@@ -423,20 +519,14 @@
   margin-bottom: 12px;
 }
 
-.processIntro,
-.questionsSection .sectionHeading {
+.processIntro {
   position: relative;
   width: 100%;
   max-width: none;
   padding-right: 19%;
 }
 
-.questionsSection h2 {
-  max-width: 47rem;
-}
-
-.courseOwl,
-.questionsFox {
+.courseOwl {
   position: absolute;
   right: 5%;
   bottom: 0;
@@ -445,32 +535,26 @@
   pointer-events: none;
 }
 
-.questionsFox {
-  right: 4%;
-  bottom: -10px;
-  width: clamp(80px, 10vw, 125px);
-}
-
 @media (max-width: 720px) {
-  .processIntro,
-  .questionsSection .sectionHeading {
+  .processIntro {
     padding-right: 0;
   }
 
-  .courseOwl,
-  .questionsFox {
+  .courseOwl {
     width: clamp(60px, 17vw, 82px);
     top: -32px;
     bottom: auto;
     right: 0;
   }
 
-  .processIntro .sectionLabel,
-  .questionsSection .sectionLabel {
+  .processIntro .sectionLabel {
     max-width: 74%;
     min-height: 28px;
     margin-bottom: 24px;
   }
+  .questionsFox {
+  width: clamp(60px, 17vw, 82px);
+}
 }
 
 .processIntro > p:last-child {
@@ -508,6 +592,7 @@
 
 .aboutSection {
   display: grid;
+  border-bottom: 1px solid rgb(35 53 83 / 9%);
   grid-template-columns: minmax(16rem, 0.65fr) minmax(0, 1.35fr);
   align-items: center;
   padding-block: clamp(5rem, 9vw, 8rem);
@@ -541,25 +626,14 @@
   text-transform: uppercase;
 }
 
-.aboutCopy > p:last-child {
+.aboutCopy > p:last-of-type {
   max-width: 43rem;
   margin-top: 1.5rem;
   font-size: 1.05rem;
 }
 
-.questionsSection {
-  border-top: 1px solid rgb(35 53 83 / 9%);
-}
-
-.faqGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
-}
-
-.faqGrid article {
-  padding: 1.75rem 0;
-  border-top: 2px solid var(--ink);
+.aboutCopy button {
+  margin-top: 1.5rem;
 }
 
 .interestSection {
@@ -671,11 +745,10 @@
   }
 
   .hero h1 {
-    font-size: clamp(3.1rem, 8vw, 4.6rem);
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
   }
 
-  .cardGrid,
-  .faqGrid {
+  .cardGrid {
     grid-template-columns: 1fr;
   }
 
@@ -756,6 +829,18 @@
   margin-left:30px;
 }
 
+@media (max-width: 960px) {
+  .performanceSection {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: clamp(3rem, 9vw, 5rem);
+    gap: 1.5rem;
+  }
+
+  .performanceSection .sectionHeading {
+    margin-bottom: 0;
+  }
+}
+
 .performanceVideo iframe {
   display: block;
   width: 100%;
@@ -794,15 +879,37 @@
 
 }
 
+.arrowButtons{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(35, 53, 83, 0.15);
+  background-color: var(--paper);
+  color: var(--ink-soft);
+  font-size: 24px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.arrowButtons:hover{
+  background-color: var(--sage);
+  color: var(--ink);
+  transform: scale(1.08);
+}
+
 @media (max-width: 720px) {
   .headerInner,
   .hero,
+  .programOptions,
   .programSection,
   .performanceSection,
   .processSection,
   .aboutSection,
-  .questionsSection,
   .interestSection,
+  .questionsSection,
   .footer {
     width: min(100% - 2rem, 76rem);
   }
@@ -838,7 +945,7 @@
   }
 
   .hero h1 {
-    font-size: clamp(2.85rem, 14vw, 4.4rem);
+    font-size: clamp(2.25rem, 9vw, 3.5rem);
   }
 
   .artworkFrame {
@@ -885,7 +992,7 @@
 
 @media (max-width: 420px) {
   .hero h1 {
-    font-size: clamp(2.25rem, 11.8vw, 2.85rem);
+    font-size: clamp(2rem, 9vw, 2.5rem);
     letter-spacing: -0.06em;
   }
 
@@ -947,3 +1054,34 @@
   }
 }
 
+
+
+.questionsSection{
+  border-top: 1px solid rgb(35 53 83 / 9%);
+  display:flex;
+  padding-top: 50px;
+  padding-bottom:128px;
+  gap: 50px;
+}
+
+.questions{
+  flex: 2;
+  border-top: 2px solid var(--ink);
+}
+
+.questionsTitle{
+    display:flex;
+    flex-direction: column;
+  flex:1;
+}
+
+.questionsTitle h2{
+  padding-bottom: 40px;
+  font-size: 50px;
+}
+
+.questionsFox{
+  width: clamp(100px, 20vw, 250px);
+  height: auto;
+  align-self: center;
+}
