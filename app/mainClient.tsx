@@ -5,6 +5,8 @@ import HeroSection from "./hero";
 import MainCourses from "./mainCourse";
 import StudentShowcasse from "./youtube";
 import Questions from "./questions";
+import Locations from "./locations";
+import Footer from "./footer";
 import { CourseProp } from "./Components/CourseBooks/CourseBook.types";
 import Image from "next/image";
 
@@ -22,7 +24,7 @@ export default function Home({Courses, Offerings}:CourseProp) {
         <HeroSection></HeroSection>
         <section className={styles.programOptions} id="programs" aria-label="Our programs">
           <div className={styles.programOption}>
-            <p className={styles.programTiming}>Ages 1–4 · During daycare hours</p>
+            <p className={styles.programTiming}>Ages 1-4 · During daycare hours</p>
             <h2>Music Adventure</h2>
             <p>Little ones explore music through rhythm and movement, from clapping a beat to swaying along with a melody.</p>
             <Image src="/Images/owl.webp" width={400} height={438} alt="" />
@@ -35,7 +37,7 @@ export default function Home({Courses, Offerings}:CourseProp) {
           </div>
         </section>
 
-        <section className={styles.programSection} aria-labelledby="program-heading">
+        <section className={styles.programSection} id="how-it-works" aria-labelledby="program-heading">
           <div className={`${styles.sectionHeading} ${styles.philosophyHeading}`}>
             <p className={styles.sectionLabel}>Our teaching philosophy</p>
             <h2 id="program-heading">We help students discover the joy of music through play.</h2>
@@ -55,7 +57,7 @@ export default function Home({Courses, Offerings}:CourseProp) {
           </div>
           <div className={styles.aboutCopy}>
             <p className={styles.sectionLabel}>About the teacher</p>
-            <h2 id="about-heading">Hi, I’m Leon Chang.</h2>
+            <h2 id="about-heading">Hi, I'm Leon Chang.</h2>
             <p>
               I’ve been teaching piano for 10 years, and I love learning new things myself.
               My favourite part of teaching kids is seeing their faces light up when they
@@ -84,7 +86,7 @@ export default function Home({Courses, Offerings}:CourseProp) {
               </summary>
               <p>Copy this message to use when contacting LC Academy.</p>
               <blockquote>
-                Hi LC Academy! I’m interested in the free Music Adventure trial for my child.
+                Hi LC Academy! I'm interested in the free Music Adventure trial for my child.
                 What activities are included, and when could we join?
               </blockquote>
             </details>
@@ -97,17 +99,10 @@ export default function Home({Courses, Offerings}:CourseProp) {
             alt=""
           />
         </section>
+        <Locations />
       </main>
 
-      <footer className={styles.footer}>
-        <a className={styles.brand} href="#top" aria-label="Back to the top">
-          <span>
-            Daycare enrichment
-            <strong>concept</strong>
-          </span>
-        </a>
-        <p>Proposed piano enrichment program · Details in development</p>
-      </footer>
+      <Footer />
     </div>
   );
 }

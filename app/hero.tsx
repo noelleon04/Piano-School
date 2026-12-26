@@ -37,11 +37,12 @@ export default function HeroSection(){
         <section className={styles.hero} id="program" aria-labelledby="hero-title">
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>Music &amp; Children’s Enrichment</p>
-            <h1 id="hero-title">A lifelong love of music starts here.</h1>
+            <h1 id="hero-title">Discover the joy of learning and building new skills.</h1>
             <p className={styles.heroIntro}>
-              Whether you’re learning piano yourself or choosing lessons for your child,
-              we balance play with structured practice at each student’s pace. We also
-              offer weekend classes in Math, English and French for children.
+              In partnership with Learning Jungle Vaughan, we offer piano lessons for all ages
+              and enrichment classes in math, English and French for children on weekends.
+              Music Adventure brings music and movement to children ages 1–4 during scheduled
+              classroom sessions at the daycare.
             </p>
             <div className={styles.heroActions}>
               <a className={styles.primaryCta} href="#programs">

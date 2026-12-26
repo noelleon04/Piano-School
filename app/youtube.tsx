@@ -49,10 +49,10 @@ export default function StudentShowcasse (){
     }
 
     return (
-        <section className = {styles.performanceSection}>
+        <section className={styles.performanceSection} id="student-performance" aria-labelledby="performance-heading">
             <div className = {styles.sectionHeading}>
                 <p className = {styles.sectionLabel}>{performanceContent.section}</p>
-                <h2 id="program-heading">{performanceContent.title}</h2>
+                <h2 id="performance-heading">{performanceContent.title}</h2>
                 <div className ={styles.composerDescription}>
                     <p>Composer: {performanceContent.composer}</p>
                     <p>{performanceContent.description}</p>
