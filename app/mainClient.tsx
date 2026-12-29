@@ -9,6 +9,7 @@ import Locations from "./locations";
 import Footer from "./footer";
 import { CourseProp } from "./Components/CourseBooks/CourseBook.types";
 import Image from "next/image";
+import Link from "next/link";
 
 
 
@@ -41,9 +42,9 @@ export default function Home({Courses, Offerings}:CourseProp) {
           <div className={`${styles.sectionHeading} ${styles.philosophyHeading}`}>
             <p className={styles.sectionLabel}>Our teaching philosophy</p>
             <h2 id="program-heading">We help students discover the joy of music through play.</h2>
-            <button type="button" className={styles.primaryCta} disabled>
+            <Link href="/philosophy" className={styles.primaryCta}>
               Explore our philosophy <span aria-hidden="true">→</span>
-            </button>
+            </Link>
           </div>
           <PianoExplorer />
         </section>
@@ -63,9 +64,9 @@ export default function Home({Courses, Offerings}:CourseProp) {
               My favourite part of teaching kids is seeing their faces light up when they
               play a tune they recognize for the first time.
             </p>
-            <button type="button" className={styles.primaryCta} disabled>
+            <Link href="/about-me" className={styles.primaryCta}>
               More about me <span aria-hidden="true">→</span>
-            </button>
+            </Link>
           </div>
         </section>
 

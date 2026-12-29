@@ -120,7 +120,7 @@ export default function AdminPage( {registrationCards , scheduleCards, userName}
                 })}
             </div>
         </div>
-            <AdminFooter></AdminFooter>
+        <AdminFooter userName={userName} />
 
     </div>
     )

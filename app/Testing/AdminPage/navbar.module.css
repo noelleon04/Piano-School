@@ -1,50 +1,142 @@
-.header { background: #fff; border-bottom: 1px solid #e2e8f0; }
-.inner { max-width: 1280px; min-height: 88px; margin-inline: auto; padding: 20px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.brand { display: inline-flex; align-items: center; gap: 12px; color: #0f172a; font-size: 19px; font-weight: 700; letter-spacing: -0.5px; }
-.brandMark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #0f172a; color: white; font-size: 24px; font-family: Georgia, serif; }
-.brandCaption { display: block; margin-top: 3px; color: #64748b; font-size: 11px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
-.navigation { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 14px; }
-.link, .label { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 14px; border-radius: 8px; color: #475569; line-height: 1.4; }
-.link { font-weight: 600; }
-.link:hover { background: #f1f5f9; color: #0f172a; }
-.link[aria-current="page"] { background: #eff6ff; color: #1d4ed8; }
-.link:focus-visible, .brand:focus-visible { outline: 2px solid #2563eb; outline-offset: 4px; }
-@media (max-width: 850px) {
-    .inner { flex-direction: column; align-items: flex-start; padding: 20px 24px; gap: 16px; }
-    .navigation { width: 100%; }
-}
-@media (max-width: 480px) {
-    .inner { padding: 18px 20px; }
-    .navigation { gap: 2px; }
-    .link, .label { padding: 10px; font-size: 13px; }
+.header {
+  --ink: #233553;
+  --coral: #c93f32;
+  background: #fbf4e6;
+  color: var(--ink);
+  font-family: var(--font-body);
 }
 
-button.link{
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    position: relative;
-    width:100px;
+.inner {
+  width: min(100% - 3rem, 76rem);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 1.25rem;
+  border-bottom: 2px solid rgb(35 53 83 / 25%);
 }
 
-.userNameLabel{
-    position:absolute;
-}
-.logout{
-    position:absolute;
-    opacity:0;
-    transform:translateY(-10);
-    transition: transform 200ms ease;
-
+.brand img {
+  display: block;
+  height: auto;
 }
 
-button.link:hover{
-    .userNameLabel{opacity: 0;}
-    .logout{
-        opacity:1;
-        align-items: center;
-        transform:translateY(0);
-    }
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 clamp(1rem, 1.7vw, 1.5rem);
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
+.link,
+.label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-block: 0.75rem;
+  white-space: nowrap;
+}
 
+.link {
+  position: relative;
+}
+
+.link[aria-current="page"] {
+  color: var(--coral);
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0.5rem;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 180ms ease;
+}
+
+.link:is(:hover, :focus-visible, [aria-current="page"])::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.account {
+  display: grid;
+  place-items: center;
+  justify-self: end;
+  min-height: 2.75rem;
+  max-width: 16rem;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid rgb(35 53 83 / 18%);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.userNameLabel,
+.logout {
+  grid-area: 1 / 1;
+  transition: opacity 160ms ease;
+}
+
+.logout,
+.account:is(:hover, :focus-visible) .userNameLabel {
+  opacity: 0;
+}
+
+.account:is(:hover, :focus-visible) {
+  background: rgb(247 90 69 / 6%);
+  border-color: var(--coral);
+}
+
+.account:is(:hover, :focus-visible) .logout {
+  opacity: 1;
+}
+
+.header :focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 4px;
+}
+
+@media (max-width: 1000px) {
+  .inner {
+    width: min(100% - 2rem, 76rem);
+    grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+    column-gap: 0.75rem;
+  }
+
+  .account {
+    max-width: min(16rem, 100%);
+  }
+
+  .navigation {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding-bottom: 0.25rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .navigation {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: space-evenly;
+    justify-items: center;
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link::after,
+  .account span {
+    transition: none;
+  }
+}

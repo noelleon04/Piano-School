@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import siteStyles from "../../page.module.css";
 import styles from "./login.module.css";
 import { useRouter } from "next/navigation";
 
@@ -8,22 +10,13 @@ import { useRouter } from "next/navigation";
 export default function AdminLoginPage() {
     const router = useRouter();
     return (
-        <div className={styles.page}>
-            <header className={styles.header}>
-                <Link href="/" className={styles.brand} aria-label="PianoSchool home">
-                    <span className={styles.brandMark} aria-hidden="true">P</span>
-                    PianoSchool
-                </Link>
-                <span className={styles.headerLabel}>Administration</span>
-            </header>
-
+        <div className={siteStyles.page}>
             <main className={styles.main}>
+                <Link href="/" className={styles.brand}>
+                    <Image src="/Images/PenguinLogo.png" width={210} height={140} alt="LC Academy home" />
+                </Link>
                 <section className={styles.card} aria-labelledby="login-heading">
-                    <div className={styles.intro}>
-                        <p className={styles.eyebrow}>ADMIN PORTAL</p>
-                        <h1 id="login-heading">Welcome back</h1>
-                        <p className={styles.description}>Log in to your administrator account.</p>
-                    </div>
+                    <h1 id="login-heading">Welcome back</h1>
 
                     {/* Interface only: prevent the browser from submitting credentials. */}
                     <form className={styles.form} onSubmit={ async (event) => {
@@ -71,10 +64,12 @@ export default function AdminLoginPage() {
                             />
                         </div>
 
-                        <button type="submit" className={styles.loginButton}>Log in</button>
+                        <button type="submit" className={siteStyles.primaryCta}>
+                            Log in <span aria-hidden="true">→</span>
+                        </button>
                     </form>
                 </section>
-                <p className={styles.footer}>PianoSchool Administration</p>
+                <Link href="/" className={styles.backLink}>← Back to main page</Link>
             </main>
         </div>
     );

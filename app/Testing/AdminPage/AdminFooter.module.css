@@ -1,79 +1,51 @@
 .footer {
-    margin-top: 64px;
-    color: #1e293b;
+    --ink: #233553;
+    --cream: #fbf4e6;
+    --paper: #fffaf0;
+    margin-top: clamp(2.5rem, 6vw, 4rem);
 }
 
 .content {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
-    width: 60%;
-    margin-inline: auto;
-    padding: 20px 16px 32px;
-    border-top: 1px solid #dbe1ea;
+    gap: 1.5rem;
+    padding-block: clamp(2rem, 4vw, 3rem);
 }
 
-.brandName {
-    margin: 0;
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: -0.3px;
-    line-height: 1.5;
+.brand {
+    width: fit-content;
 }
 
-.links {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 24px;
+.logout {
+    min-height: 2.75rem;
+    padding: 0.75rem 1.75rem;
+    border: 1px solid var(--cream);
+    border-radius: 999px;
+    color: var(--ink);
+    background: var(--cream);
+    font-weight: 700;
+    cursor: pointer;
 }
 
-.links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: #475569;
-    font-size: 13px;
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-underline-offset: 5px;
-    transition: color 150ms ease, text-decoration-color 150ms ease;
+.logout:hover {
+    background: #ffb1a4;
+    border-color: #ffb1a4;
 }
 
-.links a:hover {
-    color: #2563eb;
-    text-decoration-color: currentColor;
-}
-
-.links a:focus-visible {
-    outline: 2px solid #2563eb;
+.logout:focus-visible {
+    outline: 3px solid #ffb1a4;
     outline-offset: 4px;
-    border-radius: 2px;
-}
-
-@media (max-width: 900px) {
-    .content {
-        width: calc(100% - 48px);
-        padding-inline: 0;
-    }
 }
 
 @media (max-width: 480px) {
-    .footer {
-        margin-top: 40px;
-    }
-
     .content {
-        width: calc(100% - 32px);
         flex-direction: column;
-        gap: 8px;
-        padding-block: 24px;
+        text-align: center;
     }
-}
 
-@media (prefers-reduced-motion: reduce) {
-    .links a {
-        transition: none;
+    .brand > div {
+        width: fit-content;
+        margin-inline: auto;
     }
 }
