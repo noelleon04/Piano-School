@@ -18,10 +18,14 @@ interface CourseRow extends QueryResultRow{
   description: string;
   pricing_summary: string;
   dispaly_order:number;
+  experience: string;
+  teachingApproach: string;
+  equipment: string;
+  practice:string;
 }
 
 export async function getCourses() : Promise<Course[]>{
-    const results =  await database.query<CourseRow>("SELECT * FROM courses");
+    const results =  await database.query<CourseRow>("SELECT * FROM courses ORDER BY display_order ASC");
     const content = results.rows;
 
     const transformedCourses = content.map((course)=>{
@@ -34,10 +38,15 @@ export async function getCourses() : Promise<Course[]>{
                 theme: course.theme,
             },
             courseDetail:{
+                courseTitle: course.course_title,
                 details: course.details,
                 format: course.format_summary,
-                description: course.description,
+                description: course.details,
                 pricing: course.pricing_summary,
+                experience: course.experience,
+                teachingApproach: course.teachingApproach,
+                equipment: course.equipment,
+                practice: course.practice,
             }
         }
     })
@@ -60,10 +69,15 @@ export async function getCourse(courseId:string):Promise<Course>{
             theme: course.theme,
         },
         courseDetail: {
-            details: course.details,
-            format: course.format_summary,
-            description: course.description,
-            pricing: course.pricing_summary,
+                courseTitle: course.course_title,
+                details: course.details,
+                format: course.format_summary,
+                description: course.details,
+                pricing: course.pricing_summary,
+                experience: course.experience,
+                teachingApproach: course.teachingApproach,
+                equipment: course.equipment,
+                practice: course.practice,
         },
     };
 return transformedCourse;

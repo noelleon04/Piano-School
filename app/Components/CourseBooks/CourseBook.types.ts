@@ -17,10 +17,15 @@ export type  Cover = {
 }
 
 export type CourseDetails = {
+  courseTitle: string;
   details: string;
   format: string;
   description: string;
   pricing: string;
+  experience: string;
+  teachingApproach: string;
+  equipment: string;
+  practice: string;
 }
 
 export type Course = {
