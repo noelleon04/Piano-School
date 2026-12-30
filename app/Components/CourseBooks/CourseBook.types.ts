@@ -26,6 +26,8 @@ export type CourseDetails = {
   teachingApproach: string;
   equipment: string;
   practice: string;
+  image: string;
+  alt: string;
 }
 
 export type Course = {
@@ -81,7 +83,7 @@ export type daysOfWeek =
   | "Saturday"
   | "Sunday"
   | "Unavailable"
-  | "Start";
+  | "Select a day";
 
 
 

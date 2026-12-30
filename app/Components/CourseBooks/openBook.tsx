@@ -32,7 +32,7 @@ export default function OpenBook({
   OfferingArray,
   onclick,
 }: openBookProp) {
-  const [daySelected, setDay] = useState<daysOfWeek>("Start")
+  const [daySelected, setDay] = useState<daysOfWeek>("Select a day")
   const dayOptions = [...new Set (OfferingArray.map((offering)=>{
     return offering.courseId == courseId ? offering.dayOfWeek : "Unavailable"
   }))]
@@ -48,27 +48,32 @@ export default function OpenBook({
     >
       <div className={`${styles.openBook} ${bookFont.className}`}>
         <div className = {styles.leftPage}>
-          <p className = {styles.bookDescription}>{courseDetails.description}</p>
-          <h2 className = {styles.bookTitle}>{courseId}</h2>
+          <p className = {styles.bookDescription}>{courseDetails.format}</p>
+          <h2 className = {styles.bookTitle}>{courseDetails.courseTitle}</h2>
           <p className = {styles.introParagraph}>{courseDetails.details}</p>
           <div className={styles.line}></div>
           <div>
-            <h2 className={styles.schedule}>Schedule</h2>
-            <p className={styles.introParagraph}>{courseDetails.format}</p>
+            <h2 className={styles.schedule}>Teaching Approach</h2>
+            <p className={styles.introParagraph}>{courseDetails.teachingApproach}</p>
           </div>
           <div>
             <h2 className={styles.schedule}>Pricing</h2>
             <p className={styles.introParagraph}>{courseDetails.pricing}</p>
           </div>
+          <div>
+            <h2 className={styles.schedule}>Equiptment Requirements</h2>
+            <p className={styles.introParagraph}>{courseDetails.equipment}</p>
+          </div>
         </div>
         <div className = {styles.rightPage}>
-          <h2 className = {styles.bookTitle}>Book Now</h2>
+          <h2 className = {styles.bookTitle}>What to Expect</h2>
           <p>{courseDetails.description}</p>
           <p className = {styles.schedule}>Available times</p>
           <select 
             value = {daySelected}
           onChange = {(event) => {
               const day = event.target.value as daysOfWeek;
+              console.log(day);
               setOffering(null);
               setDay (day)
             }}>
@@ -109,11 +114,17 @@ export default function OpenBook({
                   }
                 }}
                 >Book Now</button></div>
+          <div className= {styles.contact}>
+            <p>If you do not see an available time, please contact program director: Leon Chang at Tel: 416-509-4042 or Email : leons_chang@hotmail.com</p>
+          </div>
+          <div className={styles.image}>
+            <img className ={daySelected != "Select a day" ? styles.imageHidden : ""} src= {courseDetails.image} alt= {courseDetails.alt} />
+          </div>
         </div>
         <button
           type="button"
           className={styles.backButton}
-          onClick = { ()=> {onclick(); setDay("Start"); setOffering(null)}}
+          onClick = { ()=> {onclick(); setDay("Select a day"); setOffering(null)}}
           aria-label="Close course details"
         >
           X

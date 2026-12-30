@@ -19,9 +19,12 @@ interface CourseRow extends QueryResultRow{
   pricing_summary: string;
   dispaly_order:number;
   experience: string;
-  teachingApproach: string;
-  equipment: string;
+  teaching_approach: string;
+  equipment_requirements: string;
   practice:string;
+  image_path:string;
+  image_alt:string;
+
 }
 
 export async function getCourses() : Promise<Course[]>{
@@ -41,12 +44,14 @@ export async function getCourses() : Promise<Course[]>{
                 courseTitle: course.course_title,
                 details: course.details,
                 format: course.format_summary,
-                description: course.details,
+                description: course.description,
                 pricing: course.pricing_summary,
                 experience: course.experience,
-                teachingApproach: course.teachingApproach,
-                equipment: course.equipment,
+                teachingApproach: course.teaching_approach,
+                equipment: course.equipment_requirements,
                 practice: course.practice,
+                image: course.image_path,
+                alt: course.image_alt,
             }
         }
     })
@@ -72,12 +77,14 @@ export async function getCourse(courseId:string):Promise<Course>{
                 courseTitle: course.course_title,
                 details: course.details,
                 format: course.format_summary,
-                description: course.details,
+                description: course.description,
                 pricing: course.pricing_summary,
                 experience: course.experience,
-                teachingApproach: course.teachingApproach,
-                equipment: course.equipment,
+                teachingApproach: course.teaching_approach,
+                equipment: course.equipment_requirements,
                 practice: course.practice,
+                image: course.image_path,
+                alt: course.image_alt,
         },
     };
 return transformedCourse;
