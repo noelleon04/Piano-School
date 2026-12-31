@@ -1,9 +1,11 @@
 "use client";
 import { signupProp } from "../../Components/CourseBooks/CourseBook.types"
 import styles from "./signup.module.css"
+import siteStyles from "../../page.module.css";
 import { daysOfWeek } from "../../Components/CourseBooks/CourseBook.types";
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 export default function Signup ({course, offering, selectedOffer}:signupProp){
@@ -37,11 +39,13 @@ export default function Signup ({course, offering, selectedOffer}:signupProp){
 
     return <main>
         <nav className = {styles.signUpNav}>
-            <div>Logo</div>
+            <Link href="/" className={siteStyles.brand}>
+                <Image src="/Images/PenguinLogo.png" width={210} height={140} alt="LC Academy home" />
+            </Link>
         </nav>
         <div className = {styles.mainSignup}>
             <div className = {styles.signupBack}>
-                <Link href="/Testing/CourseBooks" className = {styles.signupBackButton}>Back to Courses</Link>
+                <Link href="/" className={styles.signupBackButton}>Back to Home Page</Link>
             </div>
             <div className = {styles.signupContent}>
                 <div className = {styles.signupDetails}>
@@ -60,7 +64,16 @@ export default function Signup ({course, offering, selectedOffer}:signupProp){
                     </div>
                     <h2>About These Lessons</h2>
                     <p>{course.courseDetail.details}</p>
-                    <p className ={styles.signupSmallText}>If you do not see your </p>
+                    
+                     <div className= {styles.contact}>
+                    <p>
+                        Can’t find a time that works for you?
+                        Please contact our Program Director, Leon Chang, for additional scheduling options.
+                    </p>
+                    <p>
+                        📞 416-509-4042 ✉️ leons_chang@hotmail.com
+                    </p>
+                    </div>
                 </div>
                 <div className = {styles.signupBookCard}>
                     <h3>LESSON SIGNUP</h3>

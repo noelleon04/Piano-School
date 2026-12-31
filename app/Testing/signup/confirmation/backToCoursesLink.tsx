@@ -7,7 +7,7 @@ export default function BackToCoursesLink() {
   return (
     <Link
       className={styles.button}
-      href="/Testing/CourseBooks"
+      href="/#courses"
       onClick={() => {
         sessionStorage.removeItem("pianoSignupId");
       }}

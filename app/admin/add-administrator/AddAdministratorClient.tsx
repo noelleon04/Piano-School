@@ -2,11 +2,12 @@
 
 import AdminBar from "@/app/Testing/AdminPage/navbar";
 import styles from "./page.module.css";
+import { NavProps } from "@/app/Testing/AdminPage/admin.types";
 
-export default function AddAdministratorClient() {
+export default function AddAdministratorClient({userName }: NavProps) {
     return (
         <div className={styles.page}>
-            <AdminBar />
+            <AdminBar userName={userName}/>
             <main className={styles.main}>
                 <div className={styles.heading}>
                     <p className={styles.eyebrow}>Administration / Team</p>

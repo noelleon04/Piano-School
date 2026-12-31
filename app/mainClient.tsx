@@ -94,7 +94,7 @@ export default function Home({Courses, Offerings}:CourseProp) {
           </div>
           <Image
             className={styles.trialPenguin}
-            src="/images/trial-penguin.webp"
+            src="/Images/trial-penguin.webp"
             width={540}
             height={563}
             alt=""

@@ -7,6 +7,7 @@ import { database } from "@/database/connection";
 import { lockUniqueId } from "@/database/checking";
 import { getRegistrationSession } from "@/database/lib/registrationReceipt";
 import { updateRegistration } from "@/database/registration";
+import checkLogin from "@/database/lib/adminReceipt";
 
 
 export async function POST(request: Request) {
@@ -177,6 +178,16 @@ export async function POST(request: Request) {
 
 // we are using request.json() inorder to grab the information from the request, we will send a JSON() and match the names to fill in our variables.
     export async function PATCH(request:Request){
+
+    const session = await checkLogin();
+
+    if (session.loginComplete !== true) {
+        return Response.json(
+            { message: "Unauthorized" },
+            { status: 401 }
+        );
+    }
+    
         let data; 
         try {
             data = await request.json();

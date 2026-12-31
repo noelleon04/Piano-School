@@ -115,7 +115,13 @@ export default function OpenBook({
                 }}
                 >Book Now</button></div>
           <div className= {styles.contact}>
-            <p>If you do not see an available time, please contact program director: Leon Chang at Tel: 416-509-4042 or Email : leons_chang@hotmail.com</p>
+            <p>
+              Can’t find a time that works for you?
+              Please contact our Program Director, Leon Chang, for additional scheduling options.
+            </p>
+            <p>
+              📞 416-509-4042 ✉️ leons_chang@hotmail.com
+            </p>
           </div>
           <div className={styles.image}>
             <img className ={daySelected != "Select a day" ? styles.imageHidden : ""} src= {courseDetails.image} alt= {courseDetails.alt} />

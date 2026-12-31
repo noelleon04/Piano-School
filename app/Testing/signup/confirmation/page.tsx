@@ -9,7 +9,7 @@ export default async function ConfirmationPage() {
   const session = await getRegistrationSession();
 
   if(session.registrationComplete !== true){
-    redirect("/Testing/CourseBooks");
+    redirect("/#courses");
   }
   return (
     <main className={styles.page}>

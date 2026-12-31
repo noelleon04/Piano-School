@@ -368,6 +368,14 @@ input.nameField:focus-visible,
     outline-offset: 3px;
 }
 
+.contact{
+  font-size:12px;
+  color: #17355d;
+  border-left: solid 3px #c63f3260;
+  margin-top: 10px;
+  padding:5px;
+}
+
 @media (max-width: 900px) {
     .signupContent {
         grid-template-columns: 1fr;

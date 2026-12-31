@@ -6,15 +6,15 @@ import { useEffect } from "react";
 const pictures = [
     {
         name: "picture1",
-        src: "/images/girlPiano.jpg"
+        src: "/Images/girlPiano.jpg"
     },
     {
         name: "picture2",
-        src: "/images/cat.png"
+        src: "/Images/cat.png"
     },
     {
         name:"picture3",
-        src: "/images/PenguinLogo.png"
+        src: "/Images/PenguinLogo.png"
     }
 ]
 export default function HeroSection(){
@@ -78,7 +78,7 @@ export default function HeroSection(){
               <span className= {`${styles.spark} ${styles.sparkOne} `}></span>
               <span className= {`${styles.spark} ${styles.sparkTwo} `}></span>
               <span className= {`${styles.spark} ${styles.sparkThree} `}></span>
-              <img src="/images/Otter.png" className ={styles.otter}></img>
+              <img src="/Images/Otter.png" className ={styles.otter}></img>
           </div>
         </section>)
 
