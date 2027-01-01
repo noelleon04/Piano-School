@@ -14,7 +14,7 @@ export default function AboutMePage() {
 
           <h1>About me</h1>
           <p>
-            Hi, I'm Leon. I've been teaching piano at Learning Jungle's
+            Hi, I&apos;m Leon. I&apos;ve been teaching piano at Learning Jungle&apos;s
             Cooksville location for over 10 years. Now, through a partnership
             with Learning Jungle at their Vaughan location, I have the
             opportunity to build a school under my own brand.
@@ -28,8 +28,8 @@ export default function AboutMePage() {
             I love getting to know each of my students, giving them my full attention and building a genuine connection that goes beyond the lessons.
           </p>
           <p>
-            I believe the best teachers are lifelong learners. I'm currently studying computer science at Seneca College while 
-            working towards my ARCT in piano. So, let's learn and grow together!
+            I believe the best teachers are lifelong learners. I&apos;m currently studying computer science at Seneca College while 
+            working towards my ARCT in piano. So, let&apos;s learn and grow together!
           </p>
         </div>
         <div className={styles.portrait} aria-hidden="true">Portrait placeholder</div>

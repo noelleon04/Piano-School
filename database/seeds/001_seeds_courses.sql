@@ -67,8 +67,8 @@ VALUES (
     'Beginner Music',
     'Purple',
     'A playful introduction to music for young beginner students.',
-    'Free introductory music classes for Learning Jungle students.',
-    'Weekly 15-minute Piano Adventure activities.',
+    'Free 30-minute music classes for Learning Jungle students on Thursdays from 3:00 to 3:30 PM.',
+    'Weekly 30-minute Music Adventure activities.',
     'Free',
     5
 );

@@ -70,7 +70,7 @@ export default function HeroSection(){
                             setCss = styles.left
                         }
                     return(
-                        <img src={picture.src} className = {setCss != "" ? setCss : styles.opacityZero }></img>
+                        <img key={picture.name} src={picture.src} className = {setCss != "" ? setCss : styles.opacityZero }></img>
                     )
                 })}
 

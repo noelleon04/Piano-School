@@ -1,8 +1,8 @@
 "use client";
 
-import AdminBar from "@/app/Testing/AdminPage/navbar";
+import AdminBar from "@/app/AdminPage/navbar";
 import styles from "./page.module.css";
-import { NavProps } from "@/app/Testing/AdminPage/admin.types";
+import { NavProps } from "@/app/AdminPage/admin.types";
 
 export default function AddAdministratorClient({userName }: NavProps) {
     return (

@@ -1,8 +1,8 @@
 import "server-only"
 import { PoolClient } from "pg";
 import { database } from "./connection"
-import { registrationResult, scheduleResult,scheduleCardProp } from "@/app/Testing/AdminPage/admin.types";
-import { AdminCardProp } from "@/app/Testing/AdminPage/admin.types";
+import { registrationResult, scheduleResult,scheduleCardProp } from "@/app/AdminPage/admin.types";
+import { AdminCardProp } from "@/app/AdminPage/admin.types";
 
 
 

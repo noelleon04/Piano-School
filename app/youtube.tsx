@@ -41,7 +41,7 @@ export default function StudentShowcasse (){
 
     function moveBackwards(){
         const currentIndex = performanceIndex;
-        let lastIndex = (currentIndex - 1 + performanceArray.length) % performanceArray.length;
+        const lastIndex = (currentIndex - 1 + performanceArray.length) % performanceArray.length;
         if(performanceArray.length == 0 ){
             return;
         }
@@ -75,7 +75,7 @@ export default function StudentShowcasse (){
                     <button><span className={styles.arrowButtons} onClick = {moveBackwards}>{"<-"}</span></button>
                     {performanceArray.map((performance,index)=>{
                         return(
-                            <button><span className={performanceIndex == index  ?  styles.rectangle :styles.circles} onClick ={()=>{setIndex(index)}}></span></button>
+                            <button key={performance.youtubeLink}><span className={performanceIndex == index  ?  styles.rectangle :styles.circles} onClick ={()=>{setIndex(index)}}></span></button>
                         )
                     })}
                     <button><span className={styles.arrowButtons} onClick ={moveFoward}>{"->"}</span></button>

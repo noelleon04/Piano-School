@@ -20,7 +20,7 @@ WHERE course_id = 'Piano';
 UPDATE courses
 
 SET
-    details = $$A little imagination, a little movement and a whole lot of music! Music Adventure introduces young children to the wonderful world of music through storytelling, interactive games and playful discoveries at the piano. These free, 15-minute weekly sessions are designed especially for Learning Jungle students aged 3–4, with children aged 1–4 welcome to participate during daycare hours.$$,
+    details = $$A little imagination, a little movement and a whole lot of music! Music Adventure introduces young children to the wonderful world of music through storytelling, interactive games and playful discoveries at the piano. These free, 30-minute weekly sessions are designed especially for Learning Jungle students aged 3–4, with children aged 1–4 welcome to participate during daycare hours.$$,
 
     description = $$Children discover how music can tell stories, express emotions and inspire movement. Through imaginative activities, they explore high and low sounds, recognize simple rhythms and discover patterns on the piano keyboard. Each adventure encourages curiosity, creativity and a growing appreciation for music.$$,
 

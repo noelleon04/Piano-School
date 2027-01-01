@@ -60,7 +60,7 @@ export default function Questions(){
                     isOpen = true;
                 }
                 return(
-                    <QuestionCards question= {question.question} answer = {question.answer} isOpen ={isOpen} onClick ={()=>{openQuestion == index ? setOpen(null): setOpen(index)}}></QuestionCards>
+                    <QuestionCards key={question.question} question= {question.question} answer = {question.answer} isOpen ={isOpen} onClick ={()=>{openQuestion == index ? setOpen(null): setOpen(index)}}></QuestionCards>
                 )
             })}
 

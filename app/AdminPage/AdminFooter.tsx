@@ -1,5 +1,5 @@
 import Image from "next/image";
-import siteStyles from "../../page.module.css";
+import siteStyles from "@/app/page.module.css";
 import LogoutButton from "./LogoutButton";
 import type { NavProps } from "./admin.types";
 import styles from "./AdminFooter.module.css";

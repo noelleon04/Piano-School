@@ -34,8 +34,8 @@ export default function AdminPage( {registrationCards , scheduleCards, userName}
     : startingDay;
 
     function  nextDay (){
-        let currentIndex = uniqueDays.indexOf(daySelected);
-        let nextIndex = ( currentIndex + 1) % uniqueDays.length;
+        const currentIndex = uniqueDays.indexOf(daySelected);
+        const nextIndex = ( currentIndex + 1) % uniqueDays.length;
 
         if(uniqueDays.length == 0 ) return;
 
@@ -44,8 +44,8 @@ export default function AdminPage( {registrationCards , scheduleCards, userName}
     // we use the indexOf () it finds the index matching the value in the array of dayOrder and compare the 2
 
       function  prevDay (){
-        let currentIndex = uniqueDays.indexOf(daySelected);
-        let prevDay = (currentIndex - 1 + uniqueDays.length) % uniqueDays.length;
+        const currentIndex = uniqueDays.indexOf(daySelected);
+        const prevDay = (currentIndex - 1 + uniqueDays.length) % uniqueDays.length;
         if(uniqueDays.length == 0 ) return;
 
         setDay(uniqueDays[prevDay] as uniqueDays);

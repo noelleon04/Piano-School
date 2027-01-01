@@ -58,9 +58,9 @@ export default function Home({Courses, Offerings}:CourseProp) {
           </div>
           <div className={styles.aboutCopy}>
             <p className={styles.sectionLabel}>About the teacher</p>
-            <h2 id="about-heading">Hi, I'm Leon Chang.</h2>
+            <h2 id="about-heading">Hi, I&apos;m Leon Chang.</h2>
             <p>
-              I’ve been teaching piano for 10 years, and I love learning new things myself.
+              I&apos;ve been teaching piano for 10 years, and I love learning new things myself.
               My favourite part of teaching kids is seeing their faces light up when they
               play a tune they recognize for the first time.
             </p>
@@ -87,7 +87,7 @@ export default function Home({Courses, Offerings}:CourseProp) {
               </summary>
               <p>Copy this message to use when contacting LC Academy.</p>
               <blockquote>
-                Hi LC Academy! I'm interested in the free Music Adventure trial for my child.
+                Hi LC Academy! I&apos;m interested in the free Music Adventure trial for my child.
                 What activities are included, and when could we join?
               </blockquote>
             </details>

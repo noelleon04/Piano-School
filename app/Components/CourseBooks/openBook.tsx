@@ -2,6 +2,7 @@ import type { openBookProp } from "./CourseBook.types";
 import styles from "./CourseBook.module.css";
 import { Inter } from "next/font/google";
 import { daysOfWeek } from "./CourseBook.types";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 
@@ -32,10 +33,14 @@ export default function OpenBook({
   OfferingArray,
   onclick,
 }: openBookProp) {
+  const router = useRouter();
   const [daySelected, setDay] = useState<daysOfWeek>("Select a day")
-  const dayOptions = [...new Set (OfferingArray.map((offering)=>{
-    return offering.courseId == courseId ? offering.dayOfWeek : "Unavailable"
-  }))]
+
+  const matchingOffering = OfferingArray.filter((offering)=>{
+    return offering.courseId === courseId;
+  })
+
+  const dayOptions = matchingOffering.length >0 ? [...new Set(matchingOffering.map((offer)=> offer.dayOfWeek))] : ["Unavailable"]
   const [offeringSelected,setOffering] = useState<number |null>(null)
   
   return (
@@ -110,7 +115,7 @@ export default function OpenBook({
                     window.alert("Please select a class time") 
                   }
                   else{
-                    window.location.href =`/Testing/signup?courseId=${encodeURIComponent(courseId)}&offeringId=${encodeURIComponent(offeringSelected)}`;
+                    router.push(`/signup?courseId=${encodeURIComponent(courseId)}&offeringId=${encodeURIComponent(offeringSelected)}`);
                   }
                 }}
                 >Book Now</button></div>

@@ -1,8 +1,8 @@
 "use client";
-import { signupProp } from "../../Components/CourseBooks/CourseBook.types"
+import { signupProp } from "../Components/CourseBooks/CourseBook.types"
 import styles from "./signup.module.css"
-import siteStyles from "../../page.module.css";
-import { daysOfWeek } from "../../Components/CourseBooks/CourseBook.types";
+import siteStyles from "@/app/page.module.css";
+import { daysOfWeek } from "../Components/CourseBooks/CourseBook.types";
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -151,7 +151,7 @@ export default function Signup ({course, offering, selectedOffer}:signupProp){
                                 const data = await response.json();
                                  if (!response.ok) {setError(data.message);
                                  } else {
-                                    router.replace("/Testing/signup/confirmation");
+                                    router.replace("/signup/confirmation");
                                 }
                             }catch(error){
                                 console.log(error);

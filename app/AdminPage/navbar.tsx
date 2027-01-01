@@ -13,11 +13,11 @@ export default function AdminBar({userName} : NavProps ) {
     return (
         <header className={styles.header}>
             <div className={styles.inner}>
-                <Link href="/Testing/AdminPage" className={styles.brand}>
+                <Link href="/AdminPage" className={styles.brand}>
                     <Image src="/Images/PenguinLogo.png" width={210} height={140} alt="LC Academy administration" />
                 </Link>
                 <nav aria-label="Administration" className={styles.navigation}>
-                    <Link href="/Testing/AdminPage" aria-current={pathname === "/Testing/AdminPage" ? "page" : undefined} className={styles.link}>Registration</Link>
+                    <Link href="/AdminPage" aria-current={pathname === "/AdminPage" ? "page" : undefined} className={styles.link}>Registration</Link>
                     <span className={styles.label}>Classes</span>
                     <span className={styles.label}>Students</span>
                     <Link href="/admin/add-administrator" aria-current={pathname === "/admin/add-administrator" ? "page" : undefined} className={styles.link}>Add administrator</Link>

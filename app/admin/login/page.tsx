@@ -32,7 +32,7 @@ export default function AdminLoginPage() {
                             }else{
                                 alert(data.message);
                                 form.reset();
-                                router.replace("/Testing/AdminPage")
+                                router.replace("/AdminPage")
                             }
                         }catch(error){
                             console.log(error);

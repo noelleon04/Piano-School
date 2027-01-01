@@ -5,7 +5,7 @@ import { AdminCardProp } from "./admin.types"
 import { useRouter } from "next/navigation";
 
 
-export default function adminCards(    {
+export default function AdminCards({
     registrationId,
     courseName,
     registrationDate,
