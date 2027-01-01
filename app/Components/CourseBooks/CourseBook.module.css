@@ -419,3 +419,26 @@
   .book, .cover { transition: none; }
   .rightPage > select, .offeringContainer > label > span { transition: none; }
 }
+
+@media (max-width: 720px){
+  .openBook{
+    display:flex;
+    flex-direction: column;
+    height:100%;
+    overflow-y: auto;
+  }
+
+  .leftPage ,.rightPage{
+    flex:none;
+    overflow-y: visible;
+    padding:20px;
+  }
+
+  .backButton{
+    position:fixed;
+    top:-5px;
+    right:8px;
+    height:44px;
+    width:44px;
+  }
+}

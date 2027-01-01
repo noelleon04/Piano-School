@@ -46,7 +46,7 @@ export async function POST(request: Request) {
         );
     }
 
-    if(typeof telephone !== "string"|| telephone.trim() === ""|| telephone.trim().length > 100){
+    if(typeof telephone !== "string"|| telephone.trim() === ""|| telephone.trim().length > 20){
         return Response.json(
             {message: "Enter a valid telephone."},
             {status:400}
@@ -74,9 +74,19 @@ export async function POST(request: Request) {
         )
     }
 
+    const telephoneSubmit = telephone.trim();
+    const firstNameSubmit = firstName.trim();
+    const lastNameSubmit = lastName.trim();
+    const emailSubmit = email.trim();
+    const studentFirstNameSubmit = studentFirstName.trim();
+    const studentLastNameSubmit = studentLastName.trim();
     const offeringAsNumber = Number(offeringId);
 
-    if(!Number.isInteger(offeringAsNumber)){
+    if(
+        offeringAsNumber <=0||
+        !Number.isSafeInteger(offeringAsNumber)||
+        offeringAsNumber > 2147483647
+        ){
         return Response.json(
             {message: "Invalid offering ID."},
             {status :400}
@@ -120,11 +130,9 @@ export async function POST(request: Request) {
                         {status: 400}
                     )
                 }
-            
-
-
-            const customerId = await addCustomer(client,firstName,lastName,email,telephone);
-            const studentId = await addStudent(client,customerId,studentFirstName, studentLastName );
+                
+            const customerId = await addCustomer(client,firstNameSubmit,lastNameSubmit,email,telephoneSubmit);
+            const studentId = await addStudent(client,customerId,studentFirstNameSubmit, studentLastNameSubmit );
             await addRegistration(client, studentId, offeringAsNumber, uniqueId);
 
             await client.query("COMMIT");
@@ -132,12 +140,12 @@ export async function POST(request: Request) {
   
         }else{
             const detailsMatch =
-            isFound.parent_first_name === firstName &&
-            isFound.parent_last_name === lastName &&
-            isFound.email === email &&
-            isFound.telephone === telephone &&
-            isFound.student_first_name === studentFirstName &&
-            isFound.student_last_name === studentLastName &&
+            isFound.parent_first_name === firstNameSubmit &&
+            isFound.parent_last_name === lastNameSubmit &&
+            isFound.email === emailSubmit &&
+            isFound.telephone === telephoneSubmit &&
+            isFound.student_first_name === studentFirstNameSubmit &&
+            isFound.student_last_name === studentLastNameSubmit &&
             isFound.offering_id === offeringAsNumber;
             await client.query("ROLLBACK");
 

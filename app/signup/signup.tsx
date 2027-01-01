@@ -151,6 +151,7 @@ export default function Signup ({course, offering, selectedOffer}:signupProp){
                                 const data = await response.json();
                                  if (!response.ok) {setError(data.message);
                                  } else {
+                                    sessionStorage.removeItem("pianoSignupId");
                                     router.replace("/signup/confirmation");
                                 }
                             }catch(error){
@@ -174,7 +175,7 @@ export default function Signup ({course, offering, selectedOffer}:signupProp){
                         </label>
                         <label className = {styles.field} htmlFor="phone">
                             Phone number
-                            <input id = "phone" className={styles.nameField} name="phone" type = "tel" autoComplete="tel" required/>
+                            <input id = "phone" className={styles.nameField} name="phone" type = "tel" autoComplete="tel" maxLength={20} required/>
                         </label>
                         <label className = {`${styles.student} ${styles.nameField}`} htmlFor="student-first-name">
                             Student first name

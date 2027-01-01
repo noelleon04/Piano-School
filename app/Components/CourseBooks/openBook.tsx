@@ -4,6 +4,7 @@ import { Inter } from "next/font/google";
 import { daysOfWeek } from "./CourseBook.types";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useRef } from "react";
 
 
 const bookFont = Inter({
@@ -35,6 +36,7 @@ export default function OpenBook({
 }: openBookProp) {
   const router = useRouter();
   const [daySelected, setDay] = useState<daysOfWeek>("Select a day")
+  const bookRef = useRef<HTMLDivElement>(null);
 
   const matchingOffering = OfferingArray.filter((offering)=>{
     return offering.courseId === courseId;
@@ -51,7 +53,7 @@ export default function OpenBook({
         visibility: isOpen ? "visible" : "hidden",
       }}
     >
-      <div className={`${styles.openBook} ${bookFont.className}`}>
+      <div className={`${styles.openBook} ${bookFont.className}`} ref={bookRef}>
         <div className = {styles.leftPage}>
           <p className = {styles.bookDescription}>{courseDetails.format}</p>
           <h2 className = {styles.bookTitle}>{courseDetails.courseTitle}</h2>
@@ -66,7 +68,7 @@ export default function OpenBook({
             <p className={styles.introParagraph}>{courseDetails.pricing}</p>
           </div>
           <div>
-            <h2 className={styles.schedule}>Equiptment Requirements</h2>
+            <h2 className={styles.schedule}>Equipment Requirements</h2>
             <p className={styles.introParagraph}>{courseDetails.equipment}</p>
           </div>
         </div>
@@ -135,7 +137,7 @@ export default function OpenBook({
         <button
           type="button"
           className={styles.backButton}
-          onClick = { ()=> {onclick(); setDay("Select a day"); setOffering(null)}}
+          onClick = { ()=> {onclick(); setDay("Select a day"); setOffering(null); bookRef.current?.scrollTo({top:0});} }
           aria-label="Close course details"
         >
           X
