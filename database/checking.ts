@@ -1,5 +1,6 @@
 import "server-only"
 import { PoolClient } from "pg";
+import { database } from "./connection";
 
 type ExistingRegistration = {
     registration_id: number;
@@ -51,3 +52,15 @@ export async function lockUniqueId(client:PoolClient,offeringId: number){
     return result.rows[0] ?? null;
 
 }
+
+export async function checkRegistrationExists(registrationId: number) {
+    const result = await database.query(
+        `SELECT registration_id
+         FROM registration
+         WHERE registration_id = $1`,
+        [registrationId]
+    );
+
+    return result.rows.length > 0;
+}
+

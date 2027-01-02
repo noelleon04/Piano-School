@@ -7,6 +7,7 @@ import { database } from "@/database/connection";
 import { lockUniqueId } from "@/database/checking";
 import { getRegistrationSession } from "@/database/lib/registrationReceipt";
 import { updateRegistration } from "@/database/registration";
+import { checkRegistrationExists } from "@/database/checking";
 import checkLogin from "@/database/lib/adminReceipt";
 
 
@@ -206,6 +207,13 @@ export async function POST(request: Request) {
             );
         }
 
+        if (!data || typeof data !== "object" || Array.isArray(data)) {
+            return Response.json(
+                { message: "Invalid request body" },
+                { status: 400 }
+            );
+        }
+
         const registrationId = data.registrationId;
         const action = data.action;
 
@@ -230,10 +238,20 @@ export async function POST(request: Request) {
         try{
         const registration = await updateRegistration(registrationId,action);
         if(!registration){
+            const exists = await checkRegistrationExists(registrationId);
+
+            if(!exists){
+                return Response.json(
+                    {message:"Registration not found"},
+                    {status:404}
+                );
+            }
+
             return Response.json(
-                {message: "Registration not found"},
-                {status: 404}
-            )
+                {message:"This registration has already been updated. Please refresh the page."},
+                {status:409}
+            );
+
         }
         } catch{
             return Response.json(

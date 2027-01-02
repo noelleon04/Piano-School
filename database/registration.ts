@@ -93,14 +93,22 @@ export async function updateRegistration(registrationId: number, action: "confir
         finish: "ended"
     }
 
+    const requiredStatuses ={
+        confirm: "pending",
+        cancel: "pending",
+        finish: "confirmed"
+    }
+
     const status = statuses[action]
+    const requiredStatus = requiredStatuses[action]
 
     const result = await database.query(
         `UPDATE registration
         SET status = $1
         WHERE registration_id = $2
+        AND status = $3
         RETURNING registration_id, status`,
-        [status,registrationId]
+        [status,registrationId,requiredStatus]
     );
 
     return result.rows[0];
